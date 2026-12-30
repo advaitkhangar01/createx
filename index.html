@@ -357,46 +357,46 @@
 
         <div class="worlds-layout reveal">
           <div class="world-rail" role="tablist" aria-label="Event disciplines">
-            <button type="button" class="world-tab" role="tab" aria-selected="true" aria-controls="panel-weddings" id="tab-weddings">
-              <span class="world-num">01</span>
+            <button type="button" class="world-tab" data-world="weddings" role="tab" aria-selected="true" aria-controls="panel-weddings" id="tab-weddings">
+              <img class="world-thumb" src="assets/events/wedding-signature.webp" alt="" width="1344" height="756" loading="lazy" aria-hidden="true" />
               <span>
-                <span class="world-tab-title">Luxury weddings</span>
+                <span class="world-tab-title"><em>01</em> Luxury weddings</span>
                 <span class="world-tab-sub">Bespoke décor · Rituals · Hospitality</span>
               </span>
               <span class="world-arrow" aria-hidden="true">→</span>
             </button>
 
-            <button type="button" class="world-tab" role="tab" aria-selected="false" aria-controls="panel-corporate" id="tab-corporate">
-              <span class="world-num">02</span>
+            <button type="button" class="world-tab" data-world="corporate" role="tab" aria-selected="false" aria-controls="panel-corporate" id="tab-corporate">
+              <img class="world-thumb" src="assets/events/corporate-stage.webp" alt="" width="1344" height="756" loading="lazy" aria-hidden="true" />
               <span>
-                <span class="world-tab-title">Corporate &amp; brand</span>
+                <span class="world-tab-title"><em>02</em> Corporate &amp; brand</span>
                 <span class="world-tab-sub">Launches · Summits · Keynotes</span>
               </span>
               <span class="world-arrow" aria-hidden="true">→</span>
             </button>
 
-            <button type="button" class="world-tab" role="tab" aria-selected="false" aria-controls="panel-concerts" id="tab-concerts">
-              <span class="world-num">03</span>
+            <button type="button" class="world-tab" data-world="concerts" role="tab" aria-selected="false" aria-controls="panel-concerts" id="tab-concerts">
+              <img class="world-thumb" src="assets/events/concert-live.webp" alt="" width="1344" height="756" loading="lazy" aria-hidden="true" />
               <span>
-                <span class="world-tab-title">Concerts &amp; live</span>
+                <span class="world-tab-title"><em>03</em> Concerts &amp; live</span>
                 <span class="world-tab-sub">Stages · Lighting · Crowd flow</span>
               </span>
               <span class="world-arrow" aria-hidden="true">→</span>
             </button>
 
-            <button type="button" class="world-tab" role="tab" aria-selected="false" aria-controls="panel-government" id="tab-government">
-              <span class="world-num">04</span>
+            <button type="button" class="world-tab" data-world="government" role="tab" aria-selected="false" aria-controls="panel-government" id="tab-government">
+              <img class="world-thumb" src="assets/events/government-protocol.webp" alt="" width="1344" height="756" loading="lazy" aria-hidden="true" />
               <span>
-                <span class="world-tab-title">Government events</span>
+                <span class="world-tab-title"><em>04</em> Government events</span>
                 <span class="world-tab-sub">Protocol · Dignitaries · Precision</span>
               </span>
               <span class="world-arrow" aria-hidden="true">→</span>
             </button>
 
-            <button type="button" class="world-tab" role="tab" aria-selected="false" aria-controls="panel-festivals" id="tab-festivals">
-              <span class="world-num">05</span>
+            <button type="button" class="world-tab" data-world="festivals" role="tab" aria-selected="false" aria-controls="panel-festivals" id="tab-festivals">
+              <img class="world-thumb" src="assets/events/cultural-festival.webp" alt="" width="1344" height="756" loading="lazy" aria-hidden="true" />
               <span>
-                <span class="world-tab-title">Festivals &amp; culture</span>
+                <span class="world-tab-title"><em>05</em> Festivals &amp; culture</span>
                 <span class="world-tab-sub">Community · Heritage · Scale</span>
               </span>
               <span class="world-arrow" aria-hidden="true">→</span>
@@ -404,7 +404,7 @@
           </div>
 
           <div class="world-stage">
-            <article class="world-panel is-active" role="tabpanel" id="panel-weddings" aria-labelledby="tab-weddings">
+            <article class="world-panel is-active" data-world="weddings" role="tabpanel" id="panel-weddings" aria-labelledby="tab-weddings">
               <div class="world-visual" aria-hidden="true">
                 <img class="world-photo" src="assets/events/wedding-signature.webp" alt="" width="1344" height="756" loading="lazy" />
                 <svg class="world-motif" viewBox="0 0 260 220" fill="none">
@@ -425,7 +425,7 @@
               </div>
             </article>
 
-            <article class="world-panel" role="tabpanel" id="panel-corporate" aria-labelledby="tab-corporate">
+            <article class="world-panel" data-world="corporate" role="tabpanel" id="panel-corporate" aria-labelledby="tab-corporate">
               <div class="world-visual" aria-hidden="true">
                 <img class="world-photo" src="assets/events/corporate-stage.webp" alt="" width="1344" height="756" loading="lazy" />
                 <svg class="world-motif" viewBox="0 0 260 220" fill="none">
@@ -446,7 +446,7 @@
               </div>
             </article>
 
-            <article class="world-panel" role="tabpanel" id="panel-concerts" aria-labelledby="tab-concerts">
+            <article class="world-panel" data-world="concerts" role="tabpanel" id="panel-concerts" aria-labelledby="tab-concerts">
               <div class="world-visual" aria-hidden="true">
                 <img class="world-photo" src="assets/events/concert-live.webp" alt="" width="1344" height="756" loading="lazy" />
                 <svg class="world-motif" viewBox="0 0 260 220" fill="none">
@@ -467,7 +467,7 @@
               </div>
             </article>
 
-            <article class="world-panel" role="tabpanel" id="panel-government" aria-labelledby="tab-government">
+            <article class="world-panel" data-world="government" role="tabpanel" id="panel-government" aria-labelledby="tab-government">
               <div class="world-visual" aria-hidden="true">
                 <img class="world-photo" src="assets/events/government-protocol.webp" alt="" width="1344" height="756" loading="lazy" />
                 <svg class="world-motif" viewBox="0 0 260 220" fill="none">
@@ -488,7 +488,7 @@
               </div>
             </article>
 
-            <article class="world-panel" role="tabpanel" id="panel-festivals" aria-labelledby="tab-festivals">
+            <article class="world-panel" data-world="festivals" role="tabpanel" id="panel-festivals" aria-labelledby="tab-festivals">
               <div class="world-visual" aria-hidden="true">
                 <img class="world-photo" src="assets/events/cultural-festival.webp" alt="" width="1344" height="756" loading="lazy" />
                 <svg class="world-motif" viewBox="0 0 260 220" fill="none">
@@ -514,94 +514,191 @@
     </section>
 
     <section class="section surface-light" id="trust">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <div>
-            <div class="eyebrow">03 / Why Createx</div>
-            <h2>Beautiful by design.<br /><em>Dependable by process.</em></h2>
+      <div class="wrap trust-split">
+        <div class="trust-sticky reveal">
+          <div class="eyebrow">03 / Why Createx</div>
+          <h2>Beautiful by design.<br /><em>Dependable by process.</em></h2>
+          <p class="lead">You entrust us with your reputation. Every checkpoint is engineered to protect it.</p>
+
+          <div class="trust-seal">
+            <svg class="trust-seal-svg" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+              <circle cx="24" cy="24" r="20" stroke-opacity="0.45" />
+              <circle cx="24" cy="24" r="14" stroke-dasharray="2 3" stroke-opacity="0.6" />
+              <path d="M24 12 L26.5 21.5 L36 24 L26.5 26.5 L24 36 L21.5 26.5 L12 24 L21.5 21.5 Z" />
+            </svg>
+            <div>
+              <strong>One Accountable House</strong>
+              <span>32 Specialists · Nagpur &amp; Destination</span>
+            </div>
           </div>
-          <p>You entrust us with your reputation. Every checkpoint is built to protect it.</p>
         </div>
 
-        <div class="trust-grid">
-          <article class="trust-card reveal" style="--stagger:0">
-            <svg class="trust-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
-              <path d="M16 3L20 12L29 16L20 20L16 29L12 20L3 16L12 12Z" />
-            </svg>
-            <h3>Original concepts</h3>
-            <p>Tailored creative direction — never recycled templates.</p>
+        <div class="trust-list">
+          <article class="trust-row reveal" style="--stagger:0">
+            <span class="trust-num" aria-hidden="true">01</span>
+            <span class="trust-medallion" aria-hidden="true">
+              <svg class="trust-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4">
+                <path d="M16 3L20 12L29 16L20 20L16 29L12 20L3 16L12 12Z" />
+              </svg>
+            </span>
+            <div class="trust-copy">
+              <h3>Original concepts</h3>
+              <p>Tailored creative direction — never recycled templates.</p>
+            </div>
+            <span class="trust-bar" aria-hidden="true"></span>
           </article>
 
-          <article class="trust-card reveal" style="--stagger:1">
-            <svg class="trust-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
-              <circle cx="16" cy="16" r="11" /><path d="M16 9V16L21 19" />
-            </svg>
-            <h3>Single-point ownership</h3>
-            <p>One integrated team from blueprint through curtain call.</p>
+          <article class="trust-row reveal" style="--stagger:1">
+            <span class="trust-num" aria-hidden="true">02</span>
+            <span class="trust-medallion" aria-hidden="true">
+              <svg class="trust-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4">
+                <circle cx="16" cy="16" r="11" /><path d="M16 9V16L21 19" />
+              </svg>
+            </span>
+            <div class="trust-copy">
+              <h3>Single-point ownership</h3>
+              <p>One integrated team from blueprint through curtain call.</p>
+            </div>
+            <span class="trust-bar" aria-hidden="true"></span>
           </article>
 
-          <article class="trust-card reveal" style="--stagger:2">
-            <svg class="trust-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
-              <rect x="5" y="5" width="22" height="22" /><path d="M5 13H27M13 13V27" />
-            </svg>
-            <h3>Bespoke scope</h3>
-            <p>Architecture shaped around your venue and investment.</p>
+          <article class="trust-row reveal" style="--stagger:2">
+            <span class="trust-num" aria-hidden="true">03</span>
+            <span class="trust-medallion" aria-hidden="true">
+              <svg class="trust-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4">
+                <rect x="5" y="5" width="22" height="22" /><path d="M5 13H27M13 13V27" />
+              </svg>
+            </span>
+            <div class="trust-copy">
+              <h3>Bespoke scope</h3>
+              <p>Architecture shaped around your venue and investment.</p>
+            </div>
+            <span class="trust-bar" aria-hidden="true"></span>
           </article>
 
-          <article class="trust-card reveal" style="--stagger:3">
-            <svg class="trust-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
-              <path d="M6 25V19C6 16 9 14 13 14C17 14 20 16 20 19V25" /><circle cx="13" cy="9" r="3.5" /><path d="M22 14C24.5 14.5 26 16.5 26 19V25" />
-            </svg>
-            <h3>32-member studio</h3>
-            <p>Nagpur-based designers, producers, and stage directors.</p>
+          <article class="trust-row reveal" style="--stagger:3">
+            <span class="trust-num" aria-hidden="true">04</span>
+            <span class="trust-medallion" aria-hidden="true">
+              <svg class="trust-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4">
+                <path d="M6 25V19C6 16 9 14 13 14C17 14 20 16 20 19V25" /><circle cx="13" cy="9" r="3.5" /><path d="M22 14C24.5 14.5 26 16.5 26 19V25" />
+              </svg>
+            </span>
+            <div class="trust-copy">
+              <h3>32-member studio</h3>
+              <p>Nagpur-based designers, producers, and stage directors.</p>
+            </div>
+            <span class="trust-bar" aria-hidden="true"></span>
           </article>
 
-          <article class="trust-card reveal" style="--stagger:4">
-            <svg class="trust-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
-              <circle cx="8" cy="16" r="3" /><circle cx="24" cy="9" r="3" /><circle cx="24" cy="23" r="3" /><path d="M11 14.5L21 10.5M11 17.5L21 21.5" />
-            </svg>
-            <h3>Curated partners</h3>
-            <p>Vetted specialist vendors synchronized under one plan.</p>
+          <article class="trust-row reveal" style="--stagger:4">
+            <span class="trust-num" aria-hidden="true">05</span>
+            <span class="trust-medallion" aria-hidden="true">
+              <svg class="trust-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4">
+                <circle cx="8" cy="16" r="3" /><circle cx="24" cy="9" r="3" /><circle cx="24" cy="23" r="3" /><path d="M11 14.5L21 10.5M11 17.5L21 21.5" />
+              </svg>
+            </span>
+            <div class="trust-copy">
+              <h3>Curated partners</h3>
+              <p>Vetted specialist vendors synchronized under one plan.</p>
+            </div>
+            <span class="trust-bar" aria-hidden="true"></span>
           </article>
 
-          <article class="trust-card reveal" style="--stagger:5">
-            <svg class="trust-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
-              <path d="M16 4L26 8V15C26 21.5 21.5 26.5 16 28C10.5 26.5 6 21.5 6 15V8L16 4Z" /><path d="M11.5 16L14.5 19L20.5 13" />
-            </svg>
-            <h3>Checkpoint precision</h3>
-            <p>Clear schedules and dry-runs to keep every cue on time.</p>
+          <article class="trust-row reveal" style="--stagger:5">
+            <span class="trust-num" aria-hidden="true">06</span>
+            <span class="trust-medallion" aria-hidden="true">
+              <svg class="trust-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4">
+                <path d="M16 4L26 8V15C26 21.5 21.5 26.5 16 28C10.5 26.5 6 21.5 6 15V8L16 4Z" /><path d="M11.5 16L14.5 19L20.5 13" />
+              </svg>
+            </span>
+            <div class="trust-copy">
+              <h3>Checkpoint precision</h3>
+              <p>Clear schedules and dry-runs to keep every cue on time.</p>
+            </div>
+            <span class="trust-bar" aria-hidden="true"></span>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section surface-dark" id="process">
-      <div class="wrap reveal">
-        <div class="eyebrow">04 / Process</div>
-        <h2>From imagination<br /><em>to live reality.</em></h2>
+    <section class="section surface-dark process-section" id="process">
+      <div class="process-grid-bg" aria-hidden="true"></div>
+      <div class="wrap process-wrap reveal">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">04 / Process</div>
+            <h2>From imagination<br /><em>to live reality.</em></h2>
+          </div>
+          <p>Select any phase to inspect deliverables from first sketch to venue handover.</p>
+        </div>
 
-        <div class="process-track">
-          <div class="process-line" aria-hidden="true"></div>
-          <article class="step">
-            <span class="step-node" aria-hidden="true">01</span>
+        <div class="process-track" data-active-step="1">
+          <div class="process-line" aria-hidden="true">
+            <span class="process-progress"></span>
+          </div>
+
+          <button type="button" class="step is-active" data-step="1" aria-pressed="true">
+            <span class="step-node">01</span>
             <h3>Discover</h3>
             <p>Align on vision, audience, venue, and priorities.</p>
-          </article>
-          <article class="step">
-            <span class="step-node" aria-hidden="true">02</span>
+          </button>
+
+          <button type="button" class="step" data-step="2" aria-pressed="false">
+            <span class="step-node">02</span>
             <h3>Design</h3>
             <p>Craft creative direction, spatial look, and scope.</p>
-          </article>
-          <article class="step">
-            <span class="step-node" aria-hidden="true">03</span>
+          </button>
+
+          <button type="button" class="step" data-step="3" aria-pressed="false">
+            <span class="step-node">03</span>
             <h3>Produce</h3>
             <p>Orchestrate vendors, tech specs, and build timelines.</p>
-          </article>
-          <article class="step">
-            <span class="step-node" aria-hidden="true">04</span>
+          </button>
+
+          <button type="button" class="step" data-step="4" aria-pressed="false">
+            <span class="step-node">04</span>
             <h3>Deliver</h3>
             <p>Direct live show-calling, guest flow, and handover.</p>
-          </article>
+          </button>
+        </div>
+
+        <div class="process-detail" aria-live="polite">
+          <div class="process-detail-item is-active" data-step-panel="1">
+            <span class="process-detail-label">Phase 01 Deliverables</span>
+            <div class="process-chips">
+              <span>Vision Brief</span>
+              <span>Venue Walk-through</span>
+              <span>Guest Scale &amp; Flow</span>
+              <span>Feasibility Estimate</span>
+            </div>
+          </div>
+          <div class="process-detail-item" data-step-panel="2">
+            <span class="process-detail-label">Phase 02 Deliverables</span>
+            <div class="process-chips">
+              <span>Moodboard &amp; Palette</span>
+              <span>Spatial 3D &amp; Lighting</span>
+              <span>Curated Entertainment</span>
+              <span>Itemized Scope</span>
+            </div>
+          </div>
+          <div class="process-detail-item" data-step-panel="3">
+            <span class="process-detail-label">Phase 03 Deliverables</span>
+            <div class="process-chips">
+              <span>Vendor Contracting</span>
+              <span>AV &amp; Stage Riders</span>
+              <span>Master Production Runsheet</span>
+              <span>On-Site Build Supervision</span>
+            </div>
+          </div>
+          <div class="process-detail-item" data-step-panel="4">
+            <span class="process-detail-label">Phase 04 Deliverables</span>
+            <div class="process-chips">
+              <span>Live Show-Calling</span>
+              <span>VIP &amp; Hospitality Desk</span>
+              <span>Cue-to-Cue Execution</span>
+              <span>Clean Venue Handover</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -617,7 +714,7 @@
             <svg class="studio-map-graphic" viewBox="0 0 360 110" fill="none" aria-hidden="true">
               <path d="M0 30 H360 M0 78 H360 M75 0 V110 M180 0 V110 M285 0 V110" stroke="#d6b36b" stroke-opacity="0.16" stroke-width="1" />
               <path d="M40 96 L180 54 L320 18" stroke="#d6b36b" stroke-opacity="0.32" stroke-width="1" stroke-dasharray="4 4" />
-              <circle cx="180" cy="54" r="24" stroke="#d6b36b" stroke-opacity="0.3" />
+              <circle class="beacon-pulse" cx="180" cy="54" r="22" stroke="#d6b36b" stroke-opacity="0.45" />
               <circle cx="180" cy="54" r="12" stroke="#f0d79c" stroke-opacity="0.65" />
               <circle cx="180" cy="54" r="4.5" fill="#f0d79c" />
               <text x="196" y="48" fill="#f0d79c" font-family="Plus Jakarta Sans, sans-serif" font-size="9" letter-spacing="2">NAGPUR STUDIO</text>
@@ -629,9 +726,11 @@
               <a href="tel:+918459615067">+91 84596 15067</a>
               <span>·</span>
               <a href="tel:+918390725597">+91 83907 25597</a>
+              <button type="button" class="quick-copy" data-copy="+91 87885 01508" aria-label="Copy primary phone number">Copy</button>
             </div>
             <div class="contact-links">
               <a href="mailto:business@createxconcepts.com">business@createxconcepts.com</a>
+              <button type="button" class="quick-copy" data-copy="business@createxconcepts.com" aria-label="Copy studio email">Copy</button>
             </div>
             <div class="fine">
               4th Floor, Yamaha Showroom, Near IT Park, Nagpur ·
@@ -650,25 +749,31 @@
           <label>Phone
             <input autocomplete="tel" name="phone" placeholder="+91 98XXX XXXXX" required type="tel" />
           </label>
-          <label>Event type
-            <select name="type" required>
-              <option value="">Select experience</option>
-              <option>Luxury weddings</option>
-              <option>Corporate &amp; brand events</option>
-              <option>Concerts &amp; live shows</option>
-              <option>Government events</option>
-              <option>Festivals &amp; cultural experiences</option>
-            </select>
-          </label>
-          <label>Indicative budget
-            <select name="budget">
-              <option>To be discussed</option>
-              <option>₹5–10 lakh</option>
-              <option>₹10–25 lakh</option>
-              <option>₹25–50 lakh</option>
-              <option>₹50 lakh+</option>
-            </select>
-          </label>
+
+          <div class="full field-group">
+            <span class="field-label">Event type <em class="req">*</em></span>
+            <input type="hidden" name="type" id="brief-type" value="Luxury weddings" />
+            <div class="pill-group" role="radiogroup" aria-label="Event type" data-pill-target="brief-type">
+              <button type="button" class="choice-pill is-active" role="radio" aria-checked="true" data-value="Luxury weddings">Luxury weddings</button>
+              <button type="button" class="choice-pill" role="radio" aria-checked="false" data-value="Corporate &amp; brand events">Corporate &amp; brand</button>
+              <button type="button" class="choice-pill" role="radio" aria-checked="false" data-value="Concerts &amp; live shows">Concerts &amp; live</button>
+              <button type="button" class="choice-pill" role="radio" aria-checked="false" data-value="Government events">Government</button>
+              <button type="button" class="choice-pill" role="radio" aria-checked="false" data-value="Festivals &amp; cultural experiences">Festivals &amp; culture</button>
+            </div>
+          </div>
+
+          <div class="full field-group">
+            <span class="field-label">Indicative budget</span>
+            <input type="hidden" name="budget" id="brief-budget" value="To be discussed" />
+            <div class="pill-group" role="radiogroup" aria-label="Indicative budget" data-pill-target="brief-budget">
+              <button type="button" class="choice-pill is-active" role="radio" aria-checked="true" data-value="To be discussed">To be discussed</button>
+              <button type="button" class="choice-pill" role="radio" aria-checked="false" data-value="₹5–10 lakh">₹5–10 lakh</button>
+              <button type="button" class="choice-pill" role="radio" aria-checked="false" data-value="₹10–25 lakh">₹10–25 lakh</button>
+              <button type="button" class="choice-pill" role="radio" aria-checked="false" data-value="₹25–50 lakh">₹25–50 lakh</button>
+              <button type="button" class="choice-pill" role="radio" aria-checked="false" data-value="₹50 lakh+">₹50 lakh+</button>
+            </div>
+          </div>
+
           <label>Event date
             <input name="date" type="date" />
           </label>
@@ -685,13 +790,14 @@
               <button class="btn ghost" type="button" id="copy-brief">Copy</button>
             </div>
           </div>
-          <p aria-live="polite" class="fine full" id="status">Choose Email, WhatsApp, or Copy to send your brief directly.</p>
+          <p aria-live="polite" class="fine full" id="status">Select your experience and send via Email, WhatsApp, or Copy.</p>
         </form>
       </div>
     </section>
   </main>
 
-  <footer>
+  <footer class="site-footer">
+    <div class="strip-prism" aria-hidden="true"></div>
     <div class="wrap footer-grid">
       <div class="brand">
         <img src="assets/brand/createx-emblem.webp" alt="" width="44" height="44" aria-hidden="true" />
@@ -700,9 +806,19 @@
           <small>&amp; ENTERTAINMENT LIMITED</small>
         </span>
       </div>
-      <div class="footer-copy">© 2026 Createx Concepts &amp; Entertainment Limited · Beyond Events</div>
+      <div class="footer-center">
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="#about">Philosophy</a>
+          <a href="#atmosphere">Atmosphere</a>
+          <a href="#expertise">Expertise</a>
+          <a href="#trust">Why Createx</a>
+          <a href="#process">Process</a>
+        </nav>
+        <div class="footer-copy">© 2026 Createx Concepts &amp; Entertainment Limited · Nagpur, India</div>
+      </div>
       <a class="eyebrow footer-top" href="#home">Back to top ↑</a>
     </div>
+    <div class="footer-watermark" aria-hidden="true">CREATEX</div>
   </footer>
 
   <a class="float-cta" href="https://wa.me/918788501508?text=Hello%20Createx%20Concepts%2C%20I%20would%20like%20to%20enquire%20about%20an%20event." target="_blank" rel="noopener noreferrer" aria-label="Chat with Createx on WhatsApp">

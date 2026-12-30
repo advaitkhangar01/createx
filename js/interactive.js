@@ -57,27 +57,31 @@
   const tabs = Array.from(document.querySelectorAll('.world-tab'));
   const panels = Array.from(document.querySelectorAll('.world-panel'));
 
-  const activateTab = (tab) => {
+  const activateTab = (tab, scrollCard = false) => {
     const targetId = tab.getAttribute('aria-controls');
     tabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
     panels.forEach((p) => {
-      p.classList.toggle('is-active', p.id === targetId);
+      const match = p.id === targetId;
+      p.classList.toggle('is-active', match);
+      if (match && scrollCard && window.innerWidth <= 960) {
+        p.scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' });
+      }
     });
   };
 
   tabs.forEach((tab, index) => {
-    tab.addEventListener('click', () => activateTab(tab));
+    tab.addEventListener('click', () => activateTab(tab, true));
     tab.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
         e.preventDefault();
         const next = tabs[(index + 1) % tabs.length];
         next.focus();
-        activateTab(next);
+        activateTab(next, true);
       } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
         e.preventDefault();
         const prev = tabs[(index - 1 + tabs.length) % tabs.length];
         prev.focus();
-        activateTab(prev);
+        activateTab(prev, true);
       }
     });
   });
@@ -85,18 +89,72 @@
   document.querySelectorAll('[data-world-target]').forEach((card) => {
     card.addEventListener('click', () => {
       const tab = document.getElementById(card.dataset.worldTarget);
-      if (tab) activateTab(tab);
+      if (tab) activateTab(tab, true);
     });
   });
 
-  // Pre-fill consultation event type when clicking from a discipline
+  // Interactive Process Phase Stepper
+  const processTrack = document.querySelector('.process-track');
+  const processSteps = Array.from(document.querySelectorAll('.process-track .step'));
+  const processPanels = Array.from(document.querySelectorAll('[data-step-panel]'));
+
+  const activateStep = (stepNum) => {
+    if (processTrack) processTrack.dataset.activeStep = String(stepNum);
+    processSteps.forEach((btn) => {
+      const active = btn.dataset.step === String(stepNum);
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+    processPanels.forEach((panel) => {
+      panel.classList.toggle('is-active', panel.dataset.stepPanel === String(stepNum));
+    });
+  };
+
+  processSteps.forEach((btn) => {
+    const num = btn.dataset.step;
+    btn.addEventListener('click', () => activateStep(num));
+    btn.addEventListener('mouseenter', () => activateStep(num));
+    btn.addEventListener('focus', () => activateStep(num));
+  });
+
+  // Tactile pill radio groups & quick-copy contact controls
   const form = document.querySelector('#brief');
-  const typeSelect = form ? form.querySelector('select[name="type"]') : null;
+  const typeInput = document.querySelector('#brief-type');
   const statusEl = document.querySelector('#status');
 
+  const selectPillValue = (group, value) => {
+    const targetInput = document.getElementById(group.dataset.pillTarget);
+    if (targetInput) targetInput.value = value;
+    group.querySelectorAll('.choice-pill').forEach((pill) => {
+      const active = pill.dataset.value === value;
+      pill.classList.toggle('is-active', active);
+      pill.setAttribute('aria-checked', String(active));
+    });
+  };
+
+  document.querySelectorAll('.pill-group').forEach((group) => {
+    group.querySelectorAll('.choice-pill').forEach((pill) => {
+      pill.addEventListener('click', () => selectPillValue(group, pill.dataset.value));
+    });
+  });
+
+  const typeGroup = document.querySelector('.pill-group[data-pill-target="brief-type"]');
   document.querySelectorAll('[data-event-type]').forEach((trigger) => {
     trigger.addEventListener('click', () => {
-      if (typeSelect) typeSelect.value = trigger.dataset.eventType;
+      if (typeGroup) selectPillValue(typeGroup, trigger.dataset.eventType);
+    });
+  });
+
+  document.querySelectorAll('.quick-copy').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const val = btn.dataset.copy;
+      if (!val) return;
+      try {
+        await navigator.clipboard.writeText(val);
+        const orig = btn.textContent;
+        btn.textContent = 'Copied ✓';
+        setTimeout(() => { btn.textContent = orig; }, 1800);
+      } catch {}
     });
   });
 
@@ -120,7 +178,7 @@
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const body = buildSummary();
-      const eventType = (typeSelect && typeSelect.value) || 'General';
+      const eventType = (typeInput && typeInput.value) || 'General';
       window.location.href =
         'mailto:business@createxconcepts.com?subject=' +
         encodeURIComponent('Createx enquiry — ' + eventType) +
