@@ -1,5 +1,6 @@
 (() => {
   'use strict';
+
   // Mobile navigation drawer
   const menuBtn = document.querySelector('.menu-toggle');
   const nav = document.querySelector('.primary-nav');
@@ -32,29 +33,7 @@
     });
   }
 
-  // Interactive Philosophy Arch Switcher
-  const pillarRows = Array.from(document.querySelectorAll('.pillar-row'));
-  const archSlides = Array.from(document.querySelectorAll('.arch-slide'));
-
-  const activatePillar = (index) => {
-    pillarRows.forEach((row) => {
-      const match = row.dataset.pillarTrigger === String(index);
-      row.classList.toggle('is-active', match);
-      row.setAttribute('aria-pressed', String(match));
-    });
-    archSlides.forEach((slide) => {
-      slide.classList.toggle('is-active', slide.dataset.pillar === String(index));
-    });
-  };
-
-  pillarRows.forEach((row) => {
-    const idx = row.dataset.pillarTrigger;
-    row.addEventListener('click', () => activatePillar(idx));
-    row.addEventListener('mouseenter', () => activatePillar(idx));
-    row.addEventListener('focus', () => activatePillar(idx));
-  });
-
-  // Interactive Five Worlds discipline switcher
+  // Interactive Five Disciplines switcher
   const tabs = Array.from(document.querySelectorAll('.world-tab'));
   const panels = Array.from(document.querySelectorAll('.world-panel'));
 
@@ -87,10 +66,11 @@
     });
   });
 
-  document.querySelectorAll('[data-world-target]').forEach((card) => {
-    card.addEventListener('click', () => {
-      const tab = document.getElementById(card.dataset.worldTarget);
-      if (tab) activateTab(tab, true);
+  // Bento gallery tiles jump to #expertise and activate the matching discipline
+  document.querySelectorAll('[data-world-target]').forEach((tile) => {
+    tile.addEventListener('click', () => {
+      const targetTab = document.getElementById(tile.dataset.worldTarget);
+      if (targetTab) activateTab(targetTab, true);
     });
   });
 
@@ -114,13 +94,25 @@
   processSteps.forEach((btn) => {
     const num = btn.dataset.step;
     btn.addEventListener('click', () => activateStep(num));
-    btn.addEventListener('mouseenter', () => activateStep(num));
     btn.addEventListener('focus', () => activateStep(num));
   });
 
-  // Tactile pill radio groups & quick-copy contact controls
+  // Quick-copy contact controls
+  document.querySelectorAll('.quick-copy').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const val = btn.dataset.copy;
+      if (!val) return;
+      try {
+        await navigator.clipboard.writeText(val);
+        const orig = btn.textContent;
+        btn.textContent = 'Copied ✓';
+        setTimeout(() => { btn.textContent = orig; }, 1800);
+      } catch {}
+    });
+  });
+
+  // Consultation Brief Form & Instant WhatsApp Handoff
   const form = document.querySelector('#brief');
-  const typeInput = document.querySelector('#brief-type');
   const subjectInput = document.querySelector('#brief-subject');
   const submitBtn = document.querySelector('#submit-brief');
   const statusEl = document.querySelector('#status');
@@ -146,22 +138,10 @@
 
   const typeGroup = document.querySelector('.pill-group[data-pill-target="brief-type"]');
   const budgetGroup = document.querySelector('.pill-group[data-pill-target="brief-budget"]');
+
   document.querySelectorAll('[data-event-type]').forEach((trigger) => {
     trigger.addEventListener('click', () => {
       if (typeGroup) selectPillValue(typeGroup, trigger.dataset.eventType);
-    });
-  });
-
-  document.querySelectorAll('.quick-copy').forEach((btn) => {
-    btn.addEventListener('click', async () => {
-      const val = btn.dataset.copy;
-      if (!val) return;
-      try {
-        await navigator.clipboard.writeText(val);
-        const orig = btn.textContent;
-        btn.textContent = 'Copied ✓';
-        setTimeout(() => { btn.textContent = orig; }, 1800);
-      } catch {}
     });
   });
 
@@ -170,11 +150,12 @@
       'Luxury weddings',
       'Corporate & brand events',
       'Concerts & live shows',
-      'Government events',
-      'Festivals & cultural experiences',
+      'Government & civic events',
+      'Festivals & cultural events',
     ]);
     const allowedBudgets = new Set([
       'To be discussed',
+      'Under ₹5 lakh',
       '₹5–10 lakh',
       '₹10–25 lakh',
       '₹25–50 lakh',
@@ -197,6 +178,7 @@
       return {
         name: sanitizeText(data.get('name'), 100),
         phone: sanitizeText(data.get('phone'), 24),
+        email: sanitizeText(data.get('email'), 120),
         type: allowedTypes.has(rawType) ? rawType : 'Luxury weddings',
         budget: allowedBudgets.has(rawBudget) ? rawBudget : 'To be discussed',
         date: sanitizeText(data.get('date'), 20),
@@ -208,17 +190,22 @@
 
     const buildSummary = () => {
       const f = getSanitizedFields();
-      return [
+      const rows = [
         ['Name', f.name],
         ['Phone', f.phone],
-        ['Experience', f.type],
-        ['Budget', f.budget],
-        ['Date', f.date],
-        ['Location', f.city],
-        ['Vision', f.vision],
-      ]
-        .map(([label, value]) => `${label}: ${value || '—'}`)
-        .join('\n');
+        ['Email / Org', f.email],
+        ['Event Type', f.type],
+        ['Indicative Budget', f.budget],
+        ['Preferred Date', f.date],
+        ['Venue / City', f.city],
+        ['Requirements', f.vision],
+      ].filter(([, value]) => Boolean(value));
+
+      if (!rows.length) {
+        return 'Hello Createx Concepts, I would like to discuss an upcoming event in Nagpur.';
+      }
+
+      return 'Hello Createx Concepts,\n\n' + rows.map(([label, value]) => `${label}: ${value}`).join('\n');
     };
 
     const setStatus = (msg, state = '') => {
@@ -233,15 +220,15 @@
       if (isSubmitting || !form.reportValidity()) return;
 
       const fields = getSanitizedFields();
-      if (fields.honey) return; // Honeypot filled
+      if (fields.honey) return;
 
       isSubmitting = true;
-      const origLabel = submitBtn ? submitBtn.textContent : 'Send enquiry ↗';
+      const origLabel = submitBtn ? submitBtn.textContent : 'Request Consultation ↗';
       if (submitBtn) {
         submitBtn.disabled = true;
         submitBtn.textContent = 'Sending...';
       }
-      setStatus('Submitting your enquiry to business@createxconcepts.com...');
+      setStatus('Sending your enquiry to business@createxconcepts.com...');
 
       try {
         const res = await fetch('https://formsubmit.co/ajax/business@createxconcepts.com', {
@@ -255,30 +242,26 @@
             _template: 'table',
             Name: fields.name,
             Phone: fields.phone,
-            Experience: fields.type,
-            Budget: fields.budget,
+            'Email / Organization': fields.email || 'Not provided',
+            'Event Type': fields.type,
+            'Indicative Budget': fields.budget,
             Date: fields.date || 'Not specified',
-            Location: fields.city || 'Not specified',
-            Vision: fields.vision || '—',
+            'Venue / City': fields.city || 'Nagpur',
+            Requirements: fields.vision || '—',
           }),
         });
 
         const payload = await res.json().catch(() => null);
         if (res.ok && payload && (payload.success === true || payload.success === 'true')) {
-          setStatus('Thank you — your enquiry has been delivered to business@createxconcepts.com.', 'status-success');
+          setStatus('Thank you — your enquiry is with our Nagpur studio. For faster response, you can also ping us on WhatsApp.', 'status-success');
           form.reset();
           if (typeGroup) selectPillValue(typeGroup, 'Luxury weddings');
           if (budgetGroup) selectPillValue(budgetGroup, 'To be discussed');
         } else {
-          throw new Error((payload && payload.message) || 'FormSubmit rejected request');
+          throw new Error((payload && payload.message) || 'Submission unavailable');
         }
       } catch {
-        if (window.location.protocol === 'file:') {
-          setStatus('FormSubmit requires a hosted HTTP/HTTPS domain. Please use WhatsApp or Copy while previewing locally.', 'status-error');
-        } else {
-          // Fallback to native HTML POST submission
-          form.submit();
-        }
+        setStatus('Direct email delivery could not complete right now. Please click "Send on WhatsApp" or call +91 87885 01508.', 'status-error');
       } finally {
         isSubmitting = false;
         if (submitBtn) {
@@ -288,11 +271,11 @@
       }
     });
 
+    // Never block WhatsApp outreach with required-field traps
     const waBtn = document.querySelector('#wa-brief');
     if (waBtn) {
       waBtn.addEventListener('click', () => {
-        if (!form.reportValidity()) return;
-        const message = 'Hello Createx Concepts,\n\n' + buildSummary();
+        const message = buildSummary();
         window.open('https://wa.me/918788501508?text=' + encodeURIComponent(message), '_blank', 'noopener,noreferrer');
       });
     }
@@ -300,16 +283,15 @@
     const copyBtn = document.querySelector('#copy-brief');
     if (copyBtn) {
       copyBtn.addEventListener('click', async () => {
-        if (!form.reportValidity()) return;
         try {
           if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
             await navigator.clipboard.writeText(buildSummary());
-            setStatus('Enquiry details copied to clipboard.', 'status-success');
+            setStatus('Enquiry summary copied to clipboard.', 'status-success');
             return;
           }
-          throw new Error('Clipboard API unavailable');
+          throw new Error('Clipboard unavailable');
         } catch {
-          setStatus('Clipboard unavailable — please submit the form or use WhatsApp.', 'status-error');
+          setStatus('Clipboard unavailable — please use Send on WhatsApp or call us directly.', 'status-error');
         }
       });
     }
