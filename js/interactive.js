@@ -50,6 +50,18 @@
   };
 
   tabs.forEach((tab, index) => {
+    const preloadDisciplineImg = () => {
+      const panel = document.getElementById(tab.getAttribute('aria-controls'));
+      const img = panel ? panel.querySelector('img.world-photo') : null;
+      if (img && img.currentSrc) return;
+      if (img && img.dataset.preloaded !== '1') {
+        img.dataset.preloaded = '1';
+        img.loading = 'eager';
+      }
+    };
+
+    tab.addEventListener('pointerenter', preloadDisciplineImg, { passive: true });
+    tab.addEventListener('focus', preloadDisciplineImg, { passive: true });
     tab.addEventListener('click', () => activateTab(tab, true));
     tab.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
@@ -96,6 +108,27 @@
     btn.addEventListener('click', () => activateStep(num));
     btn.addEventListener('focus', () => activateStep(num));
   });
+
+  // Click-to-load Google Maps facade (avoids ~500KB third-party map boot until requested)
+  const loadMapBtn = document.getElementById('load-studio-map');
+  const mapFacade = document.getElementById('studio-map-facade');
+  const mapFrameWrap = document.getElementById('studio-map-embed');
+  if (loadMapBtn && mapFacade && mapFrameWrap) {
+    loadMapBtn.addEventListener('click', () => {
+      const src = mapFrameWrap.dataset.mapSrc;
+      if (!src) return;
+      const iframe = document.createElement('iframe');
+      iframe.src = src;
+      iframe.title = 'Createx Concepts studio location in Manish Nagar, Nagpur on Google Maps';
+      iframe.width = '600';
+      iframe.height = '450';
+      iframe.allowFullscreen = true;
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+      mapFacade.remove();
+      mapFrameWrap.appendChild(iframe);
+      mapFrameWrap.hidden = false;
+    });
+  }
 
   // Quick-copy contact controls
   document.querySelectorAll('.quick-copy').forEach((btn) => {

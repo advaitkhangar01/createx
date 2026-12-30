@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://createxconcepts.com/" />
   <meta name="theme-color" content="#040b13" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self'; frame-src https://www.google.com https://maps.google.com; connect-src 'self' https://formsubmit.co; object-src 'none'; base-uri 'self'; form-action 'self' https://formsubmit.co;" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; frame-src https://www.google.com https://maps.google.com; connect-src 'self' https://formsubmit.co; object-src 'none'; base-uri 'self'; form-action 'self' https://formsubmit.co;" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://createxconcepts.com/" />
   <meta property="og:title" content="Createx Concepts &amp; Entertainment Limited | Nagpur" />
@@ -27,12 +27,10 @@
   <link rel="icon" type="image/png" sizes="16x16" href="assets/brand/favicon-16x16.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/brand/apple-touch-icon.png" />
   <link rel="manifest" href="site.webmanifest" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/tokens.css" />
-  <link rel="stylesheet" href="css/layout.css" />
-  <link rel="stylesheet" href="css/motion.css" />
+  <link rel="preload" href="assets/fonts/cormorant-regular.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/plus-jakarta.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" as="image" href="assets/events/hero-nagpur-lawn.avif" imagesrcset="assets/events/hero-nagpur-lawn-sm.avif 720w, assets/events/hero-nagpur-lawn.avif 1344w" imagesizes="100vw" fetchpriority="high" />
+  <link rel="stylesheet" href="css/app.v2.min.css" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -65,7 +63,7 @@
   <header class="site-header">
     <div class="wrap header-grid">
       <a class="brand" href="#home">
-        <img src="assets/brand/createx-emblem.webp" alt="Createx Concepts emblem" width="40" height="40" />
+        <img src="assets/brand/createx-emblem.webp" alt="Createx Concepts emblem" width="40" height="40" decoding="async" />
         <span>
           <b>CREATEX CONCEPTS</b>
           <small>&amp; ENTERTAINMENT LIMITED</small>
@@ -93,8 +91,9 @@
     <section class="hero">
       <div class="hero-bg" aria-hidden="true">
         <picture class="hero-media">
-          <source media="(max-width: 760px)" srcset="assets/events/hero-nagpur-lawn-sm.webp" />
-          <img src="assets/events/hero-nagpur-lawn.webp" alt="" width="1344" height="756" fetchpriority="high" decoding="async" />
+          <source type="image/avif" srcset="assets/events/hero-nagpur-lawn-sm.avif 720w, assets/events/hero-nagpur-lawn.avif 1344w" sizes="100vw" />
+          <source type="image/webp" srcset="assets/events/hero-nagpur-lawn-sm.webp 720w, assets/events/hero-nagpur-lawn.webp 1344w" sizes="100vw" />
+          <img src="assets/events/hero-nagpur-lawn.webp" alt="" width="1344" height="756" fetchpriority="high" decoding="sync" />
         </picture>
       </div>
 
@@ -191,7 +190,11 @@
 
         <div class="bento-gallery">
           <a class="bento-tile bento-lead reveal" href="#expertise" data-world-target="tab-weddings">
-            <img src="assets/events/nagpur-human-celebration.webp" alt="Indian wedding hosts welcoming elders beside a floral archway at twilight" width="1344" height="756" loading="lazy" />
+            <picture>
+              <source type="image/avif" srcset="assets/events/nagpur-human-celebration-sm.avif 720w, assets/events/nagpur-human-celebration.avif 1344w" sizes="(max-width: 640px) 92vw, 56vw" />
+              <source type="image/webp" srcset="assets/events/nagpur-human-celebration-sm.webp 720w, assets/events/nagpur-human-celebration.webp 1344w" sizes="(max-width: 640px) 92vw, 56vw" />
+              <img src="assets/events/nagpur-human-celebration.webp" alt="Indian wedding hosts welcoming elders beside a floral archway at twilight" width="1344" height="756" loading="lazy" decoding="async" />
+            </picture>
             <span class="bento-tag">Hospitality · Nagpur Lawns</span>
             <div class="bento-caption">
               <div>
@@ -203,7 +206,11 @@
           </a>
 
           <a class="bento-tile bento-tall reveal" href="#expertise" data-world-target="tab-weddings">
-            <img src="assets/events/createx-craft-hands.webp" alt="Artisans arranging fresh mogra garlands and lighting a brass Samai lamp" width="1344" height="756" loading="lazy" />
+            <picture>
+              <source type="image/avif" srcset="assets/events/createx-craft-hands-sm.avif 720w, assets/events/createx-craft-hands.avif 1344w" sizes="(max-width: 640px) 92vw, 40vw" />
+              <source type="image/webp" srcset="assets/events/createx-craft-hands-sm.webp 720w, assets/events/createx-craft-hands.webp 1344w" sizes="(max-width: 640px) 92vw, 40vw" />
+              <img src="assets/events/createx-craft-hands.webp" alt="Artisans arranging fresh mogra garlands and lighting a brass Samai lamp" width="1344" height="756" loading="lazy" decoding="async" />
+            </picture>
             <span class="bento-tag">Hands-On Craft</span>
             <div class="bento-caption">
               <div>
@@ -215,7 +222,11 @@
           </a>
 
           <a class="bento-tile bento-third reveal" href="#expertise" data-world-target="tab-weddings">
-            <img src="assets/events/wedding-signature.webp" alt="Twilight floral mandap illuminated by warm chandeliers" width="1344" height="756" loading="lazy" />
+            <picture>
+              <source type="image/avif" srcset="assets/events/wedding-signature-sm.avif 720w, assets/events/wedding-signature.avif 1344w" sizes="(max-width: 640px) 92vw, 32vw" />
+              <source type="image/webp" srcset="assets/events/wedding-signature-sm.webp 720w, assets/events/wedding-signature.webp 1344w" sizes="(max-width: 640px) 92vw, 32vw" />
+              <img src="assets/events/wedding-signature.webp" alt="Twilight floral mandap illuminated by warm chandeliers" width="1344" height="756" loading="lazy" decoding="async" />
+            </picture>
             <span class="bento-tag">Concept Visual</span>
             <div class="bento-caption">
               <div>
@@ -227,7 +238,11 @@
           </a>
 
           <a class="bento-tile bento-third reveal" href="#expertise" data-world-target="tab-corporate">
-            <img src="assets/events/corporate-stage.webp" alt="Corporate auditorium stage with warm backlit screen" width="1344" height="756" loading="lazy" />
+            <picture>
+              <source type="image/avif" srcset="assets/events/corporate-stage-sm.avif 720w, assets/events/corporate-stage.avif 1344w" sizes="(max-width: 640px) 92vw, 32vw" />
+              <source type="image/webp" srcset="assets/events/corporate-stage-sm.webp 720w, assets/events/corporate-stage.webp 1344w" sizes="(max-width: 640px) 92vw, 32vw" />
+              <img src="assets/events/corporate-stage.webp" alt="Corporate auditorium stage with warm backlit screen" width="1344" height="756" loading="lazy" decoding="async" />
+            </picture>
             <span class="bento-tag">Concept Visual</span>
             <div class="bento-caption">
               <div>
@@ -239,7 +254,11 @@
           </a>
 
           <a class="bento-tile bento-third reveal" href="#expertise" data-world-target="tab-government">
-            <img src="assets/events/government-protocol.webp" alt="Indian institutional stage with teak paneling and Samai lamp" width="1344" height="756" loading="lazy" />
+            <picture>
+              <source type="image/avif" srcset="assets/events/government-protocol-sm.avif 720w, assets/events/government-protocol.avif 1344w" sizes="(max-width: 640px) 92vw, 32vw" />
+              <source type="image/webp" srcset="assets/events/government-protocol-sm.webp 720w, assets/events/government-protocol.webp 1344w" sizes="(max-width: 640px) 92vw, 32vw" />
+              <img src="assets/events/government-protocol.webp" alt="Indian institutional stage with teak paneling and Samai lamp" width="1344" height="756" loading="lazy" decoding="async" />
+            </picture>
             <span class="bento-tag">Concept Visual</span>
             <div class="bento-caption">
               <div>
@@ -251,7 +270,11 @@
           </a>
 
           <a class="bento-tile bento-half reveal" href="#expertise" data-world-target="tab-concerts">
-            <img src="assets/events/concert-live.webp" alt="Live concert arena beams and sound trussing" width="1344" height="756" loading="lazy" />
+            <picture>
+              <source type="image/avif" srcset="assets/events/concert-live-sm.avif 720w, assets/events/concert-live.avif 1344w" sizes="(max-width: 640px) 92vw, 48vw" />
+              <source type="image/webp" srcset="assets/events/concert-live-sm.webp 720w, assets/events/concert-live.webp 1344w" sizes="(max-width: 640px) 92vw, 48vw" />
+              <img src="assets/events/concert-live.webp" alt="Live concert arena beams and sound trussing" width="1344" height="756" loading="lazy" decoding="async" />
+            </picture>
             <span class="bento-tag">Concept Visual</span>
             <div class="bento-caption">
               <div>
@@ -263,7 +286,11 @@
           </a>
 
           <a class="bento-tile bento-half reveal" href="#expertise" data-world-target="tab-festivals">
-            <img src="assets/events/manifesto-detail.webp" alt="Candlelit evening banquet table with floral centerpiece" width="1152" height="864" loading="lazy" />
+            <picture>
+              <source type="image/avif" srcset="assets/events/manifesto-detail-sm.avif 720w, assets/events/manifesto-detail.avif 1152w" sizes="(max-width: 640px) 92vw, 48vw" />
+              <source type="image/webp" srcset="assets/events/manifesto-detail-sm.webp 720w, assets/events/manifesto-detail.webp 1152w" sizes="(max-width: 640px) 92vw, 48vw" />
+              <img src="assets/events/manifesto-detail.webp" alt="Candlelit evening banquet table with floral centerpiece" width="1152" height="864" loading="lazy" decoding="async" />
+            </picture>
             <span class="bento-tag">Concept Visual</span>
             <div class="bento-caption">
               <div>
@@ -292,7 +319,7 @@
         <div class="worlds-layout reveal">
           <div class="world-rail" role="tablist" aria-label="Event formats">
             <button type="button" class="world-tab" data-world="weddings" role="tab" aria-selected="true" aria-controls="panel-weddings" id="tab-weddings">
-              <img class="world-thumb" src="assets/events/nagpur-human-celebration.webp" alt="" width="1344" height="756" loading="lazy" aria-hidden="true" />
+              <img class="world-thumb" src="assets/events/nagpur-human-celebration-sm.webp" alt="" width="720" height="405" loading="lazy" decoding="async" aria-hidden="true" />
               <span>
                 <span class="world-tab-title">
                   <svg class="world-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg>
@@ -304,7 +331,7 @@
             </button>
 
             <button type="button" class="world-tab" data-world="corporate" role="tab" aria-selected="false" aria-controls="panel-corporate" id="tab-corporate">
-              <img class="world-thumb" src="assets/events/corporate-stage.webp" alt="" width="1344" height="756" loading="lazy" aria-hidden="true" />
+              <img class="world-thumb" src="assets/events/corporate-stage-sm.webp" alt="" width="720" height="405" loading="lazy" decoding="async" aria-hidden="true" />
               <span>
                 <span class="world-tab-title">
                   <svg class="world-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
@@ -316,7 +343,7 @@
             </button>
 
             <button type="button" class="world-tab" data-world="concerts" role="tab" aria-selected="false" aria-controls="panel-concerts" id="tab-concerts">
-              <img class="world-thumb" src="assets/events/concert-live.webp" alt="" width="1344" height="756" loading="lazy" aria-hidden="true" />
+              <img class="world-thumb" src="assets/events/concert-live-sm.webp" alt="" width="720" height="405" loading="lazy" decoding="async" aria-hidden="true" />
               <span>
                 <span class="world-tab-title">
                   <svg class="world-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
@@ -328,7 +355,7 @@
             </button>
 
             <button type="button" class="world-tab" data-world="government" role="tab" aria-selected="false" aria-controls="panel-government" id="tab-government">
-              <img class="world-thumb" src="assets/events/government-protocol.webp" alt="" width="1344" height="756" loading="lazy" aria-hidden="true" />
+              <img class="world-thumb" src="assets/events/government-protocol-sm.webp" alt="" width="720" height="405" loading="lazy" decoding="async" aria-hidden="true" />
               <span>
                 <span class="world-tab-title">
                   <svg class="world-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg>
@@ -340,7 +367,7 @@
             </button>
 
             <button type="button" class="world-tab" data-world="festivals" role="tab" aria-selected="false" aria-controls="panel-festivals" id="tab-festivals">
-              <img class="world-thumb" src="assets/events/manifesto-detail.webp" alt="" width="1152" height="864" loading="lazy" aria-hidden="true" />
+              <img class="world-thumb" src="assets/events/manifesto-detail-sm.webp" alt="" width="720" height="540" loading="lazy" decoding="async" aria-hidden="true" />
               <span>
                 <span class="world-tab-title">
                   <svg class="world-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><polygon points="12 2 15 9 22 9.5 16.8 14.2 18.4 21 12 17.3 5.6 21 7.2 14.2 2 9.5 9 9"/></svg>
@@ -355,7 +382,11 @@
           <div class="world-stage">
             <article class="world-panel is-active" data-world="weddings" role="tabpanel" id="panel-weddings" aria-labelledby="tab-weddings">
               <div class="world-visual">
-                <img class="world-photo" src="assets/events/hero-nagpur-lawn.webp" alt="Evening Indian wedding lawn setup with timber mandap and banquet tables" width="1344" height="756" loading="lazy" />
+                <picture>
+                  <source type="image/avif" srcset="assets/events/hero-nagpur-lawn-sm.avif 720w, assets/events/hero-nagpur-lawn.avif 1344w" sizes="(max-width: 960px) 90vw, 55vw" />
+                  <source type="image/webp" srcset="assets/events/hero-nagpur-lawn-sm.webp 720w, assets/events/hero-nagpur-lawn.webp 1344w" sizes="(max-width: 960px) 90vw, 55vw" />
+                  <img class="world-photo" src="assets/events/hero-nagpur-lawn.webp" alt="Evening Indian wedding lawn setup with timber mandap and banquet tables" width="1344" height="756" loading="lazy" decoding="async" />
+                </picture>
               </div>
               <div class="world-panel-content">
                 <h3>Luxury weddings &amp; multi-day hospitality</h3>
@@ -373,7 +404,11 @@
 
             <article class="world-panel" data-world="corporate" role="tabpanel" id="panel-corporate" aria-labelledby="tab-corporate">
               <div class="world-visual">
-                <img class="world-photo" src="assets/events/corporate-stage.webp" alt="Corporate auditorium stage with warm architectural backdrop" width="1344" height="756" loading="lazy" />
+                <picture>
+                  <source type="image/avif" srcset="assets/events/corporate-stage-sm.avif 720w, assets/events/corporate-stage.avif 1344w" sizes="(max-width: 960px) 90vw, 55vw" />
+                  <source type="image/webp" srcset="assets/events/corporate-stage-sm.webp 720w, assets/events/corporate-stage.webp 1344w" sizes="(max-width: 960px) 90vw, 55vw" />
+                  <img class="world-photo" src="assets/events/corporate-stage.webp" alt="Corporate auditorium stage with warm architectural backdrop" width="1344" height="756" loading="lazy" decoding="async" />
+                </picture>
               </div>
               <div class="world-panel-content">
                 <h3>Corporate summits &amp; brand launches</h3>
@@ -391,7 +426,11 @@
 
             <article class="world-panel" data-world="concerts" role="tabpanel" id="panel-concerts" aria-labelledby="tab-concerts">
               <div class="world-visual">
-                <img class="world-photo" src="assets/events/concert-live.webp" alt="Live concert arena stage with beam lighting and crowd" width="1344" height="756" loading="lazy" />
+                <picture>
+                  <source type="image/avif" srcset="assets/events/concert-live-sm.avif 720w, assets/events/concert-live.avif 1344w" sizes="(max-width: 960px) 90vw, 55vw" />
+                  <source type="image/webp" srcset="assets/events/concert-live-sm.webp 720w, assets/events/concert-live.webp 1344w" sizes="(max-width: 960px) 90vw, 55vw" />
+                  <img class="world-photo" src="assets/events/concert-live.webp" alt="Live concert arena stage with beam lighting and crowd" width="1344" height="756" loading="lazy" decoding="async" />
+                </picture>
               </div>
               <div class="world-panel-content">
                 <h3>Concerts &amp; live entertainment</h3>
@@ -409,7 +448,11 @@
 
             <article class="world-panel" data-world="government" role="tabpanel" id="panel-government" aria-labelledby="tab-government">
               <div class="world-visual">
-                <img class="world-photo" src="assets/events/government-protocol.webp" alt="Indian institutional conference stage with teak paneling and brass Samai lamp" width="1344" height="756" loading="lazy" />
+                <picture>
+                  <source type="image/avif" srcset="assets/events/government-protocol-sm.avif 720w, assets/events/government-protocol.avif 1344w" sizes="(max-width: 960px) 90vw, 55vw" />
+                  <source type="image/webp" srcset="assets/events/government-protocol-sm.webp 720w, assets/events/government-protocol.webp 1344w" sizes="(max-width: 960px) 90vw, 55vw" />
+                  <img class="world-photo" src="assets/events/government-protocol.webp" alt="Indian institutional conference stage with teak paneling and brass Samai lamp" width="1344" height="756" loading="lazy" decoding="async" />
+                </picture>
               </div>
               <div class="world-panel-content">
                 <h3>Government &amp; institutional protocol</h3>
@@ -425,9 +468,13 @@
               </div>
             </article>
 
-            <article class="world-panel" data-world="festivals" role="tabpanel" id="panel-festivals" aria-labelledby="tab-festivals">
+            <article class="world-panel" data-world="festivals" role="tabpanel" id="panel-festivals">
               <div class="world-visual">
-                <img class="world-photo" src="assets/events/manifesto-detail.webp" alt="Formal evening banquet table styling with brass candlesticks" width="1152" height="864" loading="lazy" />
+                <picture>
+                  <source type="image/avif" srcset="assets/events/manifesto-detail-sm.avif 720w, assets/events/manifesto-detail.avif 1152w" sizes="(max-width: 960px) 90vw, 55vw" />
+                  <source type="image/webp" srcset="assets/events/manifesto-detail-sm.webp 720w, assets/events/manifesto-detail.webp 1152w" sizes="(max-width: 960px) 90vw, 55vw" />
+                  <img class="world-photo" src="assets/events/manifesto-detail.webp" alt="Formal evening banquet table styling with brass candlesticks" width="1152" height="864" loading="lazy" decoding="async" />
+                </picture>
               </div>
               <div class="world-panel-content">
                 <h3>Festivals, club galas &amp; culture</h3>
@@ -629,17 +676,17 @@
           <div class="studio-map-frame">
             <div class="studio-map-bar">
               <span class="studio-map-title"><i aria-hidden="true"></i>Manish Nagar Studio</span>
-              <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=CreateX+Concepts,+Manish+Nagar,+Nagpur,+Maharashtra+440037" target="_blank" rel="noopener noreferrer">Maps ↗</a>
+              <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=CreateX+Concepts,+Manish+Nagar,+Nagpur,+Maharashtra+440037" target="_blank" rel="noopener noreferrer">Open Google Maps ↗</a>
             </div>
-            <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3722.4689926033966!2d79.07244427587379!3d21.093860485538396!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bd4bf7d6303c84f%3A0x7ba1fc81392c154e!2sCreateX%20Concepts!5e0!3m2!1sen!2sin!4v1798653859809!5m2!1sen!2sin"
-              title="Createx Concepts studio location in Manish Nagar, Nagpur on Google Maps"
-              width="600"
-              height="450"
-              allowfullscreen=""
-              loading="lazy"
-              referrerpolicy="strict-origin-when-cross-origin">
-            </iframe>
+            <div class="studio-map-facade" id="studio-map-facade">
+              <span class="studio-map-pin">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+                21.09° N, 79.07° E · Somalwada, Nagpur
+              </span>
+              <span class="studio-map-sub">Manish Nagar Main Rd, Dattatray Society, Shyam Nagar</span>
+              <button type="button" class="btn compact soft-gold" id="load-studio-map">Load Interactive Map</button>
+            </div>
+            <div id="studio-map-embed" data-map-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3722.4689926033966!2d79.07244427587379!3d21.093860485538396!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bd4bf7d6303c84f%3A0x7ba1fc81392c154e!2sCreateX%20Concepts!5e0!3m2!1sen!2sin!4v1798653859809!5m2!1sen!2sin" hidden></div>
           </div>
 
           <div class="phone-pills">
@@ -709,7 +756,7 @@
       <div class="footer-main">
         <div class="footer-brand-col">
           <div class="brand">
-            <img src="assets/brand/createx-emblem.webp" alt="" width="40" height="40" aria-hidden="true" />
+            <img src="assets/brand/createx-emblem.webp" alt="" width="40" height="40" loading="lazy" decoding="async" aria-hidden="true" />
             <span>
               <b>CREATEX CONCEPTS</b>
               <small>&amp; ENTERTAINMENT LIMITED</small>
@@ -770,7 +817,6 @@
     <span>WhatsApp</span>
   </a>
 
-  <script src="js/scroll.js" defer></script>
-  <script src="js/interactive.js" defer></script>
+  <script src="js/app.v2.min.js" defer></script>
 </body>
 </html>

@@ -142,7 +142,13 @@ main {
 }
 
 .hero-media img {
-  animation: heroZoom 22s var(--ease-expo) both;
+  will-change: auto;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hero-media img {
+    animation: heroZoom 22s var(--ease-expo) both;
+  }
 }
 
 .hero-bg::after {
@@ -1268,7 +1274,74 @@ textarea {
   color: var(--gold-light);
 }
 
+/* Skip offscreen layout/paint on initial load */
+#expertise,
+#trust,
+#process,
+#contact,
+.site-footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 520px;
+}
+
+/* Studio Map Click-to-Load Facade */
+.studio-map-facade {
+  height: 175px;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 10px;
+  padding: 20px;
+  text-align: center;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(213, 177, 105, 0.14), transparent 62%),
+    linear-gradient(155deg, #0b1c30 0%, #06101c 100%);
+}
+
+.studio-map-pin {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  font-weight: 600;
+}
+
+.studio-map-pin svg {
+  width: 16px;
+  height: 16px;
+}
+
+.studio-map-sub {
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
 /* Tablet & Mobile Responsive Comfort */
+@media (max-width: 960px), (hover: none) {
+  .site-header,
+  .btn.glass,
+  .hero-dossier,
+  .bento-tag,
+  .bento-arrow,
+  .world-tags span,
+  .float-cta {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .site-header {
+    background: rgba(4, 11, 19, 0.96);
+  }
+  .hero-dossier,
+  .float-cta {
+    background: rgba(8, 21, 36, 0.94);
+  }
+  .bento-tag {
+    background: rgba(4, 11, 19, 0.84);
+  }
+}
 @media (max-width: 1080px) {
   .hero {
     min-height: auto;
@@ -1422,7 +1495,8 @@ textarea {
     flex: 0 0 90%;
     min-height: 320px;
   }
-  .studio-map-frame iframe {
+  .studio-map-frame iframe,
+  .studio-map-facade {
     height: 155px;
   }
   .footer-main {
