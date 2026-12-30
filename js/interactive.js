@@ -86,28 +86,114 @@
     });
   });
 
-  // Interactive Process Phase Stepper
-  const processTrack = document.querySelector('.process-track');
-  const processSteps = Array.from(document.querySelectorAll('.process-track .step'));
-  const processPanels = Array.from(document.querySelectorAll('[data-step-panel]'));
+  // Interactive 2.5D Comic Capabilities (Inside Look toggles & subtle pointer tilt)
+  const capCards = Array.from(document.querySelectorAll('.comic-cap-card'));
+  capCards.forEach((card) => {
+    const peekBtn = card.querySelector('.comic-peek-btn');
+    const bubble = peekBtn ? document.getElementById(peekBtn.getAttribute('aria-controls')) : null;
+    if (peekBtn && bubble) {
+      peekBtn.addEventListener('click', () => {
+        const nextOpen = peekBtn.getAttribute('aria-expanded') !== 'true';
+        peekBtn.setAttribute('aria-expanded', String(nextOpen));
+        peekBtn.textContent = nextOpen ? 'Close ×' : 'Inside Look +';
+        bubble.hidden = !nextOpen;
+      });
+    }
+  });
 
-  const activateStep = (stepNum) => {
-    if (processTrack) processTrack.dataset.activeStep = String(stepNum);
-    processSteps.forEach((btn) => {
-      const active = btn.dataset.step === String(stepNum);
-      btn.classList.toggle('is-active', active);
-      btn.setAttribute('aria-pressed', String(active));
+  const canTilt = typeof window.matchMedia === 'function'
+    && window.matchMedia('(pointer: fine)').matches
+    && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (canTilt) {
+    capCards.forEach((card) => {
+      let rafId = 0;
+      card.addEventListener('pointermove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        if (rafId) cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(() => {
+          card.style.setProperty('--rx', `${(-y * 5).toFixed(2)}deg`);
+          card.style.setProperty('--ry', `${(x * 5).toFixed(2)}deg`);
+        });
+      });
+      card.addEventListener('pointerleave', () => {
+        if (rafId) cancelAnimationFrame(rafId);
+        card.style.setProperty('--rx', '0deg');
+        card.style.setProperty('--ry', '0deg');
+      });
     });
-    processPanels.forEach((panel) => {
-      panel.classList.toggle('is-active', panel.dataset.stepPanel === String(stepNum));
-    });
+  }
+
+  // Interactive 4-Chapter 2.5D Comic Execution Storyboard
+  const storyboard = document.querySelector('.flow-storyboard');
+  const flowChapters = Array.from(document.querySelectorAll('.flow-chapter'));
+  const flowScenes = Array.from(document.querySelectorAll('.flow-scene'));
+  const flowDetails = Array.from(document.querySelectorAll('.flow-detail-row'));
+  const flowCounter = document.getElementById('flow-counter');
+  const flowPrev = document.getElementById('flow-prev');
+  const flowNext = document.getElementById('flow-next');
+  let activeFlowStep = 1;
+
+  const preloadFlowStep = (stepNum) => {
+    const scene = flowScenes.find((s) => Number(s.dataset.stepPanel) === Number(stepNum));
+    const img = scene ? scene.querySelector('img') : null;
+    if (img && img.dataset.preloaded !== '1') {
+      img.dataset.preloaded = '1';
+      img.loading = 'eager';
+    }
   };
 
-  processSteps.forEach((btn) => {
-    const num = btn.dataset.step;
+  const activateStep = (stepNum) => {
+    const total = flowChapters.length || 4;
+    const normalized = ((Number(stepNum) - 1 + total) % total) + 1;
+    activeFlowStep = normalized;
+    if (storyboard) storyboard.dataset.activeStep = String(normalized);
+    if (flowCounter) flowCounter.textContent = `Chapter 0${normalized} / 0${total}`;
+
+    flowChapters.forEach((btn) => {
+      const active = Number(btn.dataset.step) === normalized;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', String(active));
+    });
+    flowScenes.forEach((scene) => {
+      scene.classList.toggle('is-active', Number(scene.dataset.stepPanel) === normalized);
+    });
+    flowDetails.forEach((row) => {
+      row.classList.toggle('is-active', Number(row.dataset.stepDetail) === normalized);
+    });
+
+    preloadFlowStep(normalized);
+    preloadFlowStep((normalized % total) + 1);
+  };
+
+  flowChapters.forEach((btn, idx) => {
+    const num = Number(btn.dataset.step);
+    btn.addEventListener('pointerenter', () => preloadFlowStep(num), { passive: true });
+    btn.addEventListener('focus', () => preloadFlowStep(num), { passive: true });
     btn.addEventListener('click', () => activateStep(num));
-    btn.addEventListener('focus', () => activateStep(num));
+    btn.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+        e.preventDefault();
+        const nextBtn = flowChapters[(idx + 1) % flowChapters.length];
+        nextBtn.focus();
+        activateStep(nextBtn.dataset.step);
+      } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        const prevBtn = flowChapters[(idx - 1 + flowChapters.length) % flowChapters.length];
+        prevBtn.focus();
+        activateStep(prevBtn.dataset.step);
+      }
+    });
   });
+
+  if (flowPrev) {
+    flowPrev.addEventListener('click', () => activateStep(activeFlowStep - 1));
+  }
+  if (flowNext) {
+    flowNext.addEventListener('click', () => activateStep(activeFlowStep + 1));
+  }
 
   // Click-to-load Google Maps facade (avoids ~500KB third-party map boot until requested)
   const loadMapBtn = document.getElementById('load-studio-map');
