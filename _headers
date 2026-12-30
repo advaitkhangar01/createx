@@ -22,10 +22,10 @@
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 
-/css/app.v3.min.css
+/css/app.v4.min.css
   Cache-Control: public, max-age=31536000, immutable
 
-/js/app.v3.min.js
+/js/app.v4.min.js
   Cache-Control: public, max-age=31536000, immutable
 
 /css/*

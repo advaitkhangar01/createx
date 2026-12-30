@@ -1234,7 +1234,7 @@ main {
 .studio-map-frame iframe {
   display: block;
   width: 100%;
-  height: 175px;
+  height: 220px;
   border: 0;
   color-scheme: light;
 }
@@ -1632,41 +1632,6 @@ textarea {
   contain-intrinsic-size: auto 520px;
 }
 
-/* Studio Map Click-to-Load Facade */
-.studio-map-facade {
-  height: 175px;
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: 10px;
-  padding: 20px;
-  text-align: center;
-  background:
-    radial-gradient(circle at 50% 42%, rgba(213, 177, 105, 0.14), transparent 62%),
-    linear-gradient(155deg, #0b1c30 0%, #06101c 100%);
-}
-
-.studio-map-pin {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 0.72rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--gold-light);
-  font-weight: 600;
-}
-
-.studio-map-pin svg {
-  width: 16px;
-  height: 16px;
-}
-
-.studio-map-sub {
-  font-size: 0.76rem;
-  color: var(--muted);
-}
-
 /* Tablet & Mobile Responsive Comfort */
 @media (max-width: 960px), (hover: none) {
   .site-header,
@@ -1888,9 +1853,8 @@ textarea {
     flex: 0 0 90%;
     min-height: 320px;
   }
-  .studio-map-frame iframe,
-  .studio-map-facade {
-    height: 155px;
+  .studio-map-frame iframe {
+    height: 190px;
   }
   .footer-main {
     grid-template-columns: 1fr;
