@@ -1,4 +1,5 @@
 (() => {
+  'use strict';
   // Mobile navigation drawer
   const menuBtn = document.querySelector('.menu-toggle');
   const nav = document.querySelector('.primary-nav');
@@ -120,11 +121,16 @@
   // Tactile pill radio groups & quick-copy contact controls
   const form = document.querySelector('#brief');
   const typeInput = document.querySelector('#brief-type');
+  const subjectInput = document.querySelector('#brief-subject');
+  const submitBtn = document.querySelector('#submit-brief');
   const statusEl = document.querySelector('#status');
 
   const selectPillValue = (group, value) => {
     const targetInput = document.getElementById(group.dataset.pillTarget);
     if (targetInput) targetInput.value = value;
+    if (group.dataset.pillTarget === 'brief-type' && subjectInput) {
+      subjectInput.value = `Createx Concepts Enquiry — ${value}`;
+    }
     group.querySelectorAll('.choice-pill').forEach((pill) => {
       const active = pill.dataset.value === value;
       pill.classList.toggle('is-active', active);
@@ -139,6 +145,7 @@
   });
 
   const typeGroup = document.querySelector('.pill-group[data-pill-target="brief-type"]');
+  const budgetGroup = document.querySelector('.pill-group[data-pill-target="brief-budget"]');
   document.querySelectorAll('[data-event-type]').forEach((trigger) => {
     trigger.addEventListener('click', () => {
       if (typeGroup) selectPillValue(typeGroup, trigger.dataset.eventType);
@@ -159,33 +166,125 @@
   });
 
   if (form) {
-    const buildSummary = () => {
+    const allowedTypes = new Set([
+      'Luxury weddings',
+      'Corporate & brand events',
+      'Concerts & live shows',
+      'Government events',
+      'Festivals & cultural experiences',
+    ]);
+    const allowedBudgets = new Set([
+      'To be discussed',
+      '₹5–10 lakh',
+      '₹10–25 lakh',
+      '₹25–50 lakh',
+      '₹50 lakh+',
+    ]);
+    let isSubmitting = false;
+
+    const sanitizeText = (raw, maxLen, allowNewlines = false) => {
+      const str = String(raw || '').trim();
+      const cleaned = allowNewlines
+        ? str.replace(/[\u0000-\u0009\u000B-\u001F\u007F]/g, '')
+        : str.replace(/[\u0000-\u001F\u007F]/g, ' ');
+      return cleaned.slice(0, maxLen);
+    };
+
+    const getSanitizedFields = () => {
       const data = new FormData(form);
-      const labels = {
-        name: 'Name',
-        phone: 'Phone',
-        type: 'Experience',
-        budget: 'Budget',
-        date: 'Date',
-        city: 'Location',
-        vision: 'Vision',
+      const rawType = sanitizeText(data.get('type'), 60);
+      const rawBudget = sanitizeText(data.get('budget'), 40);
+      return {
+        name: sanitizeText(data.get('name'), 100),
+        phone: sanitizeText(data.get('phone'), 24),
+        type: allowedTypes.has(rawType) ? rawType : 'Luxury weddings',
+        budget: allowedBudgets.has(rawBudget) ? rawBudget : 'To be discussed',
+        date: sanitizeText(data.get('date'), 20),
+        city: sanitizeText(data.get('city'), 120),
+        vision: sanitizeText(data.get('vision'), 1500, true),
+        honey: sanitizeText(data.get('_honey'), 50),
       };
-      return Array.from(data.entries())
-        .map(([key, value]) => `${labels[key] || key}: ${value || '—'}`)
+    };
+
+    const buildSummary = () => {
+      const f = getSanitizedFields();
+      return [
+        ['Name', f.name],
+        ['Phone', f.phone],
+        ['Experience', f.type],
+        ['Budget', f.budget],
+        ['Date', f.date],
+        ['Location', f.city],
+        ['Vision', f.vision],
+      ]
+        .map(([label, value]) => `${label}: ${value || '—'}`)
         .join('\n');
     };
 
-    form.addEventListener('submit', (e) => {
+    const setStatus = (msg, state = '') => {
+      if (!statusEl) return;
+      statusEl.textContent = msg;
+      statusEl.classList.remove('status-success', 'status-error');
+      if (state) statusEl.classList.add(state);
+    };
+
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const body = buildSummary();
-      const eventType = (typeInput && typeInput.value) || 'General';
-      window.location.href =
-        'mailto:business@createxconcepts.com?subject=' +
-        encodeURIComponent('Createx enquiry — ' + eventType) +
-        '&body=' +
-        encodeURIComponent(body);
-      if (statusEl) {
-        statusEl.textContent = 'Email draft ready. You can also send via WhatsApp or copy the details below.';
+      if (isSubmitting || !form.reportValidity()) return;
+
+      const fields = getSanitizedFields();
+      if (fields.honey) return; // Honeypot filled
+
+      isSubmitting = true;
+      const origLabel = submitBtn ? submitBtn.textContent : 'Send enquiry ↗';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending...';
+      }
+      setStatus('Submitting your enquiry to business@createxconcepts.com...');
+
+      try {
+        const res = await fetch('https://formsubmit.co/ajax/business@createxconcepts.com', {
+          method: 'POST',
+          headers: {
+            Accept: 'application/json',
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            _subject: `Createx Concepts Enquiry — ${fields.type}`,
+            _template: 'table',
+            Name: fields.name,
+            Phone: fields.phone,
+            Experience: fields.type,
+            Budget: fields.budget,
+            Date: fields.date || 'Not specified',
+            Location: fields.city || 'Not specified',
+            Vision: fields.vision || '—',
+          }),
+        });
+
+        const payload = await res.json().catch(() => null);
+        if (res.ok && payload && (payload.success === true || payload.success === 'true')) {
+          setStatus('Thank you — your enquiry has been delivered to business@createxconcepts.com.', 'status-success');
+          form.reset();
+          if (typeGroup) selectPillValue(typeGroup, 'Luxury weddings');
+          if (budgetGroup) selectPillValue(budgetGroup, 'To be discussed');
+        } else {
+          throw new Error((payload && payload.message) || 'FormSubmit rejected request');
+        }
+      } catch {
+        if (window.location.protocol === 'file:') {
+          setStatus('FormSubmit requires a hosted HTTP/HTTPS domain. Please use WhatsApp or Copy while previewing locally.', 'status-error');
+        } else {
+          // Fallback to native HTML POST submission
+          form.submit();
+        }
+      } finally {
+        isSubmitting = false;
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = origLabel;
+        }
       }
     });
 
@@ -203,10 +302,14 @@
       copyBtn.addEventListener('click', async () => {
         if (!form.reportValidity()) return;
         try {
-          await navigator.clipboard.writeText(buildSummary());
-          if (statusEl) statusEl.textContent = 'Enquiry details copied to clipboard.';
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            await navigator.clipboard.writeText(buildSummary());
+            setStatus('Enquiry details copied to clipboard.', 'status-success');
+            return;
+          }
+          throw new Error('Clipboard API unavailable');
         } catch {
-          if (statusEl) statusEl.textContent = 'Clipboard unavailable — please use Email or WhatsApp.';
+          setStatus('Clipboard unavailable — please submit the form or use WhatsApp.', 'status-error');
         }
       });
     }

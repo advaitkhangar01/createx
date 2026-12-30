@@ -1,5 +1,11 @@
 (() => {
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  'use strict';
+  const reducedMotion = typeof window.matchMedia === 'function'
+    ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    : false;
+  const finePointer = typeof window.matchMedia === 'function'
+    ? window.matchMedia('(pointer: fine)').matches
+    : false;
   const progressBar = document.querySelector('.scroll-progress');
   const heroGraphic = document.querySelector('.hero-graphic');
   const heroSection = document.querySelector('.hero');
@@ -34,7 +40,7 @@
 
   // Ambient pointer aura for desktop fine pointers
   const cursorAura = document.querySelector('.cursor-aura');
-  if (!reducedMotion && cursorAura && window.matchMedia('(pointer: fine)').matches) {
+  if (!reducedMotion && cursorAura && finePointer) {
     let auraFrame = false;
     let mx = -500;
     let my = -500;
@@ -101,6 +107,15 @@
       countEls.forEach((el) => countObserver.observe(el));
     }
 
+    // Horizontal spotlight sweep on precision .strip
+    const stripBand = document.querySelector('.strip');
+    if (!reducedMotion && stripBand && finePointer) {
+      stripBand.addEventListener('pointermove', (e) => {
+        const rect = stripBand.getBoundingClientRect();
+        stripBand.style.setProperty('--strip-x', `${(e.clientX - rect.left).toFixed(1)}px`);
+      }, { passive: true });
+    }
+
     // Active section scroll-spy
     const navLinks = Array.from(document.querySelectorAll('.primary-nav a[href^="#"]'));
     const sections = navLinks
@@ -141,135 +156,143 @@
     }
   }
 
-  // Dispersed Wave-Form Particle Field (#atmosphere background)
+  // Stagnant Diffusion-Waves Particle Artwork (#atmosphere background)
   const waveCanvas = document.querySelector('.wave-particles');
   const atmoSection = document.querySelector('#atmosphere');
-  if (waveCanvas && atmoSection) {
+  if (waveCanvas && atmoSection && typeof waveCanvas.getContext === 'function') {
     const ctx = waveCanvas.getContext('2d');
-    let width = 0;
-    let height = 0;
-    let dpr = 1;
-    let rafId = 0;
-    let inView = false;
-    let time = 0;
-    let pointerX = -9999;
-    let pointerY = -9999;
+    if (ctx) {
+      let lastW = 0;
+      let lastH = 0;
+      let resizeTimer = 0;
 
-    const palette = [
-      'rgba(240, 215, 156, ', // champagne gold highlight
-      'rgba(214, 179, 107, ', // brand gold
-      'rgba(214, 179, 107, ', // weighted brand gold
-      'rgba(247, 241, 229, ', // warm ivory
-      'rgba(110, 158, 208, '  // subtle sapphire dust
-    ];
-
-    const count = 920;
-    const particles = Array.from({ length: count }, (_, i) => {
-      const band = i % 3;
-      const spreadSign = Math.random() < 0.5 ? -1 : 1;
-      // Concentrated near wave crest, dispersed organically outward
-      const dispersion = spreadSign * Math.pow(Math.random(), 1.85);
-      return {
-        nx: Math.random(),
-        band,
-        dispersion,
-        radius: 0.75 + Math.random() * 1.65,
-        alpha: 0.14 + Math.random() * 0.62,
-        speed: 0.55 + Math.random() * 0.65,
-        phase: Math.random() * Math.PI * 2,
-        color: palette[Math.floor(Math.random() * palette.length)]
+      // Deterministic PRNG (Mulberry32) so diffusion pattern stays fixed & sharp
+      const createRng = (seed) => {
+        let s = seed >>> 0;
+        return () => {
+          s = (s + 0x6D2B79F5) >>> 0;
+          let t = Math.imul(s ^ (s >>> 15), 1 | s);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
       };
-    });
 
-    const resize = () => {
-      const rect = atmoSection.getBoundingClientRect();
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = Math.max(1, rect.width);
-      height = Math.max(1, rect.height);
-      waveCanvas.width = Math.floor(width * dpr);
-      waveCanvas.height = Math.floor(height * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    };
+      // Box-Muller Gaussian normal sample clamped for controlled diffusion
+      const sampleGaussian = (rng) => {
+        const u1 = Math.max(1e-6, rng());
+        const u2 = rng();
+        const z = Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
+        return Math.max(-3.2, Math.min(3.2, z));
+      };
 
-    const drawFrame = (t) => {
-      ctx.clearRect(0, 0, width, height);
-      const baseY = height * 0.48;
-      const maxSpread = Math.min(180, height * 0.28);
+      const renderDiffusionWaves = () => {
+        const rect = atmoSection.getBoundingClientRect();
+        const width = Math.round(rect.width);
+        const height = Math.round(rect.height);
+        if (!Number.isFinite(width) || !Number.isFinite(height) || width < 10 || height < 10) return;
+        if (width === lastW && height === lastH) return;
+        lastW = width;
+        lastH = height;
 
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
-        const x = p.nx * width;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        waveCanvas.width = Math.floor(width * dpr);
+        waveCanvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, width, height);
 
-        // Harmonic wave curves creating an organic dispersed ribbon
-        const wave1 = Math.sin(p.nx * 5.2 - t * 0.55 + p.band * 1.15) * (height * 0.14);
-        const wave2 = Math.cos(p.nx * 9.4 + t * 0.35 + p.band * 0.7) * (height * 0.055);
-        const bandShift = (p.band - 1) * (height * 0.09);
-        const drift = Math.sin(t * p.speed + p.phase) * 7;
+        const waves = [
+          { base: 0.24, amp1: 0.085, freq1: 4.1, phase1: 0.4,  amp2: 0.032, freq2: 8.6, phase2: 1.2, sigma: 38, stroke: 'rgba(214, 179, 107, 0.09)' },
+          { base: 0.41, amp1: 0.115, freq1: 3.4, phase1: 1.85, amp2: 0.042, freq2: 7.2, phase2: 0.5, sigma: 54, stroke: 'rgba(109, 184, 255, 0.07)' },
+          { base: 0.59, amp1: 0.095, freq1: 4.8, phase1: 3.1,  amp2: 0.036, freq2: 9.4, phase2: 2.3, sigma: 48, stroke: 'rgba(240, 215, 156, 0.08)' },
+          { base: 0.77, amp1: 0.075, freq1: 3.9, phase1: 4.4,  amp2: 0.025, freq2: 6.8, phase2: 1.7, sigma: 40, stroke: 'rgba(240, 118, 151, 0.06)' }
+        ];
 
-        let y = baseY + bandShift + wave1 + wave2 + p.dispersion * maxSpread + drift;
+        const waveY = (w, nx) => {
+          const y0 = height * w.base;
+          const h1 = Math.sin(nx * w.freq1 + w.phase1) * (height * w.amp1);
+          const h2 = Math.cos(nx * w.freq2 + w.phase2) * (height * w.amp2);
+          return y0 + h1 + h2;
+        };
 
-        // Subtle interactive cursor wave ripple
-        const dx = x - pointerX;
-        const dy = y - pointerY;
-        const distSq = dx * dx + dy * dy;
-        if (distSq < 19600) {
-          const dist = Math.sqrt(distSq);
-          const force = (1 - dist / 140) * 18;
-          y += (dy >= 0 ? 1 : -1) * force;
+        // 1. Subtle architectural iso-contour wave filaments beneath particles
+        for (let wIdx = 0; wIdx < waves.length; wIdx++) {
+          const w = waves[wIdx];
+          ctx.beginPath();
+          const steps = 140;
+          for (let s = 0; s <= steps; s++) {
+            const nx = s / steps;
+            const x = nx * width;
+            const y = waveY(w, nx);
+            if (s === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.strokeStyle = w.stroke;
+          ctx.lineWidth = 0.75;
+          ctx.stroke();
         }
 
-        const shimmer = 0.78 + 0.22 * Math.sin(t * 1.4 + p.phase);
-        const edgeFade = Math.sin(p.nx * Math.PI);
-        const a = Math.max(0.03, p.alpha * shimmer * (0.35 + 0.65 * edgeFade));
+        // 2. Stagnant diffused particle field seeded deterministically
+        const rng = createRng(0x43525831);
+        const total = width < 640 ? 950 : 1650;
 
-        ctx.fillStyle = `${p.color}${a.toFixed(3)})`;
-        ctx.beginPath();
-        ctx.arc(x, y, p.radius, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    };
+        for (let i = 0; i < total; i++) {
+          const w = waves[i % waves.length];
+          const nx = rng();
+          const x = nx * width;
 
-    const tick = () => {
-      if (!inView) {
-        rafId = 0;
-        return;
-      }
-      time += 0.014;
-      drawFrame(time);
-      rafId = window.requestAnimationFrame(tick);
-    };
+          // Diffusion swells widen cleanly at crests and focus tightly at inflection nodes
+          const crestMod = 0.45 + 0.85 * Math.abs(Math.sin(nx * w.freq1 + w.phase1));
+          const z = sampleGaussian(rng);
+          const absZ = Math.abs(z);
+          const y = waveY(w, nx) + z * w.sigma * crestMod;
 
-    resize();
-    drawFrame(0.6);
+          if (y < -4 || y > height + 4) continue;
 
-    if (!reducedMotion) {
-      if (window.matchMedia('(pointer: fine)').matches) {
-        atmoSection.addEventListener('pointermove', (e) => {
-          const rect = atmoSection.getBoundingClientRect();
-          pointerX = e.clientX - rect.left;
-          pointerY = e.clientY - rect.top;
-        }, { passive: true });
-        atmoSection.addEventListener('pointerleave', () => {
-          pointerX = -9999;
-          pointerY = -9999;
-        });
-      }
+          // Horizontal edge vignette so particles dissolve seamlessly at viewport edges
+          const edgeFade = Math.pow(Math.sin(nx * Math.PI), 0.55);
+          let rgb = '214, 179, 107';
+          let radius = 0.7;
+          let alpha = 0.25;
 
-      if ('IntersectionObserver' in window) {
-        const waveObserver = new IntersectionObserver((entries) => {
-          inView = entries[0].isIntersecting;
-          if (inView && !rafId) rafId = window.requestAnimationFrame(tick);
-        }, { threshold: 0.01 });
-        waveObserver.observe(atmoSection);
+          if (absZ < 0.45) {
+            rgb = rng() < 0.45 ? '247, 241, 229' : '240, 215, 156';
+            radius = 1.25 + rng() * 1.15;
+            alpha = 0.45 + rng() * 0.4;
+          } else if (absZ < 1.35) {
+            rgb = rng() < 0.3 ? '109, 184, 255' : '214, 179, 107';
+            radius = 0.85 + rng() * 0.85;
+            alpha = 0.22 + rng() * 0.32;
+          } else {
+            rgb = rng() < 0.38 ? '240, 118, 151' : '184, 194, 204';
+            radius = 0.5 + rng() * 0.55;
+            alpha = 0.08 + rng() * 0.16;
+          }
+
+          const finalAlpha = Math.max(0.02, alpha * edgeFade);
+          ctx.fillStyle = `rgba(${rgb}, ${finalAlpha.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(x, y, radius, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      };
+
+      renderDiffusionWaves();
+
+      const scheduleRender = () => {
+        window.clearTimeout(resizeTimer);
+        resizeTimer = window.setTimeout(renderDiffusionWaves, 120);
+      };
+
+      if ('ResizeObserver' in window) {
+        try {
+          const ro = new ResizeObserver(scheduleRender);
+          ro.observe(atmoSection);
+        } catch {
+          window.addEventListener('resize', scheduleRender, { passive: true });
+        }
       } else {
-        inView = true;
-        rafId = window.requestAnimationFrame(tick);
+        window.addEventListener('resize', scheduleRender, { passive: true });
       }
     }
-
-    window.addEventListener('resize', () => {
-      resize();
-      if (reducedMotion || !inView) drawFrame(time || 0.6);
-    }, { passive: true });
   }
 })();
