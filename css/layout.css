@@ -299,12 +299,12 @@ main { scroll-margin-top: var(--header-h); }
   color: rgba(247, 241, 229, 0.72);
 }
 
-/* Bold AWWWARDS Precision Metric Strip */
+/* Sculpted 4-Panel Architectural Strip (Zero Glyph Clipping) */
 .strip {
   position: relative;
   background:
-    radial-gradient(420px circle at var(--strip-x, 50%) 50%, rgba(214, 179, 107, 0.09), transparent 70%),
-    linear-gradient(180deg, #020b15 0%, #061727 50%, #020b15 100%);
+    radial-gradient(460px circle at var(--strip-x, 50%) 50%, rgba(214, 179, 107, 0.09), transparent 70%),
+    linear-gradient(180deg, #020b15 0%, #051424 50%, #020b15 100%);
   overflow: hidden;
 }
 
@@ -322,164 +322,150 @@ main { scroll-margin-top: var(--header-h); }
   );
 }
 
-.strip-ruler {
-  height: 6px;
-  width: 100%;
-  opacity: 0.4;
-  background: repeating-linear-gradient(
-    90deg,
-    rgba(214, 179, 107, 0.45) 0 1px,
-    transparent 1px 18px
-  );
-  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-}
-
 .stats {
+  padding: clamp(26px, 3.2vw, 40px) 0;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
 }
 
 .stat {
   --accent: #d6b36b;
   --accent-soft: rgba(214, 179, 107, 0.14);
-  --accent-grad: linear-gradient(160deg, #ffffff 10%, #d6b36b 90%);
+  --accent-border: rgba(214, 179, 107, 0.36);
+  --accent-grad: linear-gradient(160deg, #ffffff 12%, #d6b36b 90%);
   position: relative;
-  padding: clamp(26px, 3vw, 38px) clamp(18px, 2.2vw, 30px) clamp(28px, 3.2vw, 40px);
-  border-right: 1px solid rgba(255, 255, 255, 0.08);
-  font-variant-numeric: tabular-nums;
+  padding: 22px 22px 22px 26px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(6, 23, 39, 0.72);
   display: flex;
   flex-direction: column;
-  transition: opacity 0.35s ease, background 0.35s ease;
+  justify-content: space-between;
+  gap: 16px;
+  transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
 }
 
-.stat:last-child { border-right: 0; }
-
-/* Architectural '+' crosshair marker on column seam */
-.stat:not(:last-child)::after {
-  content: '+';
+/* Left vertical luminous jewel spectrum bar */
+.stat::before {
+  content: '';
   position: absolute;
-  top: 10px;
-  right: -5px;
-  font-size: 0.72rem;
-  line-height: 1;
-  color: rgba(214, 179, 107, 0.55);
-  font-weight: 400;
-  pointer-events: none;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--accent-grad);
+  opacity: 0.85;
+  transition: width 0.3s ease, opacity 0.3s ease;
 }
 
 .stat-sapphire {
   --accent: #6db8ff;
   --accent-soft: rgba(86, 163, 235, 0.16);
-  --accent-grad: linear-gradient(160deg, #ffffff 12%, #7ec2ff 58%, #3b8ae0 100%);
+  --accent-border: rgba(109, 184, 255, 0.45);
+  --accent-grad: linear-gradient(165deg, #ffffff 15%, #84c5ff 60%, #3b8ae0 100%);
 }
 
 .stat-amber {
   --accent: #f4be66;
   --accent-soft: rgba(240, 179, 84, 0.16);
-  --accent-grad: linear-gradient(160deg, #ffffff 12%, #f6c97a 58%, #d98e2b 100%);
+  --accent-border: rgba(244, 190, 102, 0.48);
+  --accent-grad: linear-gradient(165deg, #ffffff 15%, #f6ca7d 60%, #d98e2b 100%);
 }
 
 .stat-crimson {
   --accent: #f07697;
   --accent-soft: rgba(227, 101, 136, 0.16);
-  --accent-grad: linear-gradient(160deg, #ffffff 12%, #f58ca8 58%, #cc436b 100%);
+  --accent-border: rgba(240, 118, 151, 0.45);
+  --accent-grad: linear-gradient(165deg, #ffffff 15%, #f58ca8 60%, #cc436b 100%);
 }
 
 .stat-jade {
   --accent: #62dfc4;
   --accent-soft: rgba(79, 209, 181, 0.15);
-  --accent-grad: linear-gradient(160deg, #ffffff 12%, #7ae8d1 58%, #2bb497 100%);
+  --accent-border: rgba(98, 223, 196, 0.45);
+  --accent-grad: linear-gradient(165deg, #ffffff 15%, #7ae8d1 60%, #2bb497 100%);
 }
 
-.stat::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at 25% 40%, var(--accent-soft), transparent 72%);
-  opacity: 0.25;
-  transition: opacity 0.35s ease;
-  pointer-events: none;
-}
-
-.stats:hover .stat:not(:hover) {
-  opacity: 0.56;
+.stat:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent-border);
+  background: rgba(9, 28, 47, 0.9);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.36);
 }
 
 .stat:hover::before {
+  width: 4px;
   opacity: 1;
 }
 
-.stat-meta {
-  position: relative;
+.stat-figure-row {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 18px;
+  gap: 12px;
 }
 
-.stat-code {
-  font-size: 0.64rem;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  font-weight: 700;
-  color: var(--accent);
-}
-
-.stat-icon {
-  width: 18px;
-  height: 18px;
-  color: var(--accent);
-  opacity: 0.8;
-  transition: transform 0.3s ease, opacity 0.3s ease;
-}
-
-.stat:hover .stat-icon {
-  transform: scale(1.15);
-  opacity: 1;
-}
-
+/* Uniform lining geometric numerals with generous line-height — never clips */
 .stat strong.stat-value {
-  position: relative;
-  font-family: var(--serif);
-  font-size: clamp(3.5rem, 5.4vw, 5rem);
-  font-weight: 600;
-  line-height: 0.88;
+  display: inline-block;
+  font-family: var(--sans);
+  font-size: clamp(2.4rem, 3.3vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1.15;
+  padding: 2px 2px 4px 0;
   letter-spacing: -0.03em;
+  font-variant-numeric: lining-nums tabular-nums;
   background: var(--accent-grad);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  width: fit-content;
 }
 
-.stat-rule {
-  position: relative;
-  display: block;
-  width: 34px;
-  height: 2px;
-  margin: 18px 0 14px;
-  background: var(--accent);
-  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+.stat-corner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
 }
 
-.stat:hover .stat-rule {
-  width: 100%;
+.stat-code {
+  font-size: 0.62rem;
+  letter-spacing: 0.22em;
+  font-weight: 700;
+  color: var(--accent);
+  opacity: 0.85;
+}
+
+.stat-icon {
+  width: 22px;
+  height: 22px;
+  color: var(--accent);
+  opacity: 0.45;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.stat:hover .stat-icon {
+  transform: scale(1.1);
+  opacity: 0.95;
+}
+
+.stat-copy {
+  display: grid;
+  gap: 4px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .stat-label {
-  position: relative;
-  font-size: 0.96rem;
-  font-weight: 700;
+  font-family: var(--serif);
+  font-size: 1.38rem;
+  font-weight: 500;
+  line-height: 1.12;
   color: var(--ivory);
-  letter-spacing: 0.01em;
 }
 
 .stat-desc {
-  position: relative;
-  margin-top: 4px;
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   line-height: 1.45;
   color: var(--muted);
 }
@@ -2165,15 +2151,7 @@ textarea {
     min-height: 240px;
   }
 
-  .stats { grid-template-columns: 1fr 1fr; }
-  .stat {
-    padding: 24px 18px;
-    border-right: 1px solid rgba(255, 255, 255, 0.08);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  }
-  .stat:nth-child(2n) { border-right: 0; }
-  .stat:nth-child(2n)::after { display: none; }
-  .stat:nth-last-child(-n+2) { border-bottom: 0; }
+  .stats { grid-template-columns: 1fr 1fr; gap: 14px; }
 
   .trust-list { border-top: 1px solid rgba(122, 88, 24, 0.24); }
   .process-track { grid-template-columns: repeat(2, 1fr); gap: 28px 20px; }
@@ -2183,9 +2161,10 @@ textarea {
 }
 
 @media (max-width: 640px) {
-  .stat { padding: 22px 14px; }
-  .stat strong.stat-value { font-size: clamp(2.6rem, 11vw, 3.4rem); }
-  .stat-rule { margin: 12px 0 10px; }
+  .stats { gap: 10px; padding: 22px 0; }
+  .stat { padding: 16px 14px 16px 18px; gap: 12px; }
+  .stat strong.stat-value { font-size: clamp(2rem, 9vw, 2.5rem); }
+  .stat-label { font-size: 1.15rem; }
 
   .section-head {
     flex-direction: column;
