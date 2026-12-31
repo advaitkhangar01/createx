@@ -86,17 +86,17 @@
     });
   });
 
-  // Interactive 2.5D Comic Capabilities (Inside Look toggles & subtle pointer tilt)
-  const capCards = Array.from(document.querySelectorAll('.comic-cap-card'));
+  // Interactive 2.5D Isometric Capabilities (inline benefit toggles & subtle pointer tilt)
+  const capCards = Array.from(document.querySelectorAll('.diorama-card'));
   capCards.forEach((card) => {
-    const peekBtn = card.querySelector('.comic-peek-btn');
-    const bubble = peekBtn ? document.getElementById(peekBtn.getAttribute('aria-controls')) : null;
-    if (peekBtn && bubble) {
-      peekBtn.addEventListener('click', () => {
-        const nextOpen = peekBtn.getAttribute('aria-expanded') !== 'true';
-        peekBtn.setAttribute('aria-expanded', String(nextOpen));
-        peekBtn.textContent = nextOpen ? 'Close ×' : 'Inside Look +';
-        bubble.hidden = !nextOpen;
+    const moreBtn = card.querySelector('.diorama-more-btn');
+    const note = moreBtn ? document.getElementById(moreBtn.getAttribute('aria-controls')) : null;
+    if (moreBtn && note) {
+      moreBtn.addEventListener('click', () => {
+        const nextOpen = moreBtn.getAttribute('aria-expanded') !== 'true';
+        moreBtn.setAttribute('aria-expanded', String(nextOpen));
+        moreBtn.textContent = nextOpen ? 'Hide note ×' : 'What this saves you +';
+        note.hidden = !nextOpen;
       });
     }
   });
@@ -114,8 +114,8 @@
         const y = (e.clientY - rect.top) / rect.height - 0.5;
         if (rafId) cancelAnimationFrame(rafId);
         rafId = requestAnimationFrame(() => {
-          card.style.setProperty('--rx', `${(-y * 5).toFixed(2)}deg`);
-          card.style.setProperty('--ry', `${(x * 5).toFixed(2)}deg`);
+          card.style.setProperty('--rx', `${(-y * 4).toFixed(2)}deg`);
+          card.style.setProperty('--ry', `${(x * 4).toFixed(2)}deg`);
         });
       });
       card.addEventListener('pointerleave', () => {
@@ -126,14 +126,15 @@
     });
   }
 
-  // Interactive 4-Chapter 2.5D Comic Execution Storyboard
-  const storyboard = document.querySelector('.flow-storyboard');
-  const flowChapters = Array.from(document.querySelectorAll('.flow-chapter'));
+  // Interactive 4-Chapter Sleek Courtyard Storyboard
+  const flowShell = document.querySelector('.flow-shell');
+  const flowTabs = Array.from(document.querySelectorAll('.flow-tab'));
   const flowScenes = Array.from(document.querySelectorAll('.flow-scene'));
-  const flowDetails = Array.from(document.querySelectorAll('.flow-detail-row'));
+  const flowPanes = Array.from(document.querySelectorAll('.flow-dossier-pane'));
   const flowCounter = document.getElementById('flow-counter');
   const flowPrev = document.getElementById('flow-prev');
   const flowNext = document.getElementById('flow-next');
+  const flowViewport = document.querySelector('.flow-viewport');
   let activeFlowStep = 1;
 
   const preloadFlowStep = (stepNum) => {
@@ -146,13 +147,13 @@
   };
 
   const activateStep = (stepNum) => {
-    const total = flowChapters.length || 4;
+    const total = flowTabs.length || 4;
     const normalized = ((Number(stepNum) - 1 + total) % total) + 1;
     activeFlowStep = normalized;
-    if (storyboard) storyboard.dataset.activeStep = String(normalized);
+    if (flowShell) flowShell.dataset.activeStep = String(normalized);
     if (flowCounter) flowCounter.textContent = `Chapter 0${normalized} / 0${total}`;
 
-    flowChapters.forEach((btn) => {
+    flowTabs.forEach((btn) => {
       const active = Number(btn.dataset.step) === normalized;
       btn.classList.toggle('is-active', active);
       btn.setAttribute('aria-selected', String(active));
@@ -160,15 +161,15 @@
     flowScenes.forEach((scene) => {
       scene.classList.toggle('is-active', Number(scene.dataset.stepPanel) === normalized);
     });
-    flowDetails.forEach((row) => {
-      row.classList.toggle('is-active', Number(row.dataset.stepDetail) === normalized);
+    flowPanes.forEach((pane) => {
+      pane.classList.toggle('is-active', Number(pane.dataset.stepDetail) === normalized);
     });
 
     preloadFlowStep(normalized);
     preloadFlowStep((normalized % total) + 1);
   };
 
-  flowChapters.forEach((btn, idx) => {
+  flowTabs.forEach((btn, idx) => {
     const num = Number(btn.dataset.step);
     btn.addEventListener('pointerenter', () => preloadFlowStep(num), { passive: true });
     btn.addEventListener('focus', () => preloadFlowStep(num), { passive: true });
@@ -176,12 +177,12 @@
     btn.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
         e.preventDefault();
-        const nextBtn = flowChapters[(idx + 1) % flowChapters.length];
+        const nextBtn = flowTabs[(idx + 1) % flowTabs.length];
         nextBtn.focus();
         activateStep(nextBtn.dataset.step);
       } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
         e.preventDefault();
-        const prevBtn = flowChapters[(idx - 1 + flowChapters.length) % flowChapters.length];
+        const prevBtn = flowTabs[(idx - 1 + flowTabs.length) % flowTabs.length];
         prevBtn.focus();
         activateStep(prevBtn.dataset.step);
       }
@@ -193,6 +194,20 @@
   }
   if (flowNext) {
     flowNext.addEventListener('click', () => activateStep(activeFlowStep + 1));
+  }
+
+  // Touch swipe navigation on the courtyard diorama stage
+  if (flowViewport) {
+    let touchStartX = 0;
+    flowViewport.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].clientX;
+    }, { passive: true });
+    flowViewport.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 42) {
+        activateStep(dx < 0 ? activeFlowStep + 1 : activeFlowStep - 1);
+      }
+    }, { passive: true });
   }
 
   // Quick-copy contact controls
