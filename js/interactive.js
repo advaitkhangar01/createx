@@ -229,6 +229,16 @@
   const subjectInput = document.querySelector('#brief-subject');
   const submitBtn = document.querySelector('#submit-brief');
   const statusEl = document.querySelector('#status');
+  const briefLiveTag = document.getElementById('brief-live-tag');
+
+  const updateLiveTag = () => {
+    if (!briefLiveTag) return;
+    const activeType = document.querySelector('.pill-group[data-pill-target="brief-type"] .choice-pill.is-active');
+    const activeBudget = document.querySelector('.pill-group[data-pill-target="brief-budget"] .choice-pill.is-active');
+    const tLabel = activeType ? activeType.textContent.trim() : 'Weddings';
+    const bLabel = activeBudget ? activeBudget.textContent.trim() : 'Discuss';
+    briefLiveTag.textContent = `${tLabel} · ${bLabel}`;
+  };
 
   const selectPillValue = (group, value) => {
     const targetInput = document.getElementById(group.dataset.pillTarget);
@@ -241,6 +251,7 @@
       pill.classList.toggle('is-active', active);
       pill.setAttribute('aria-checked', String(active));
     });
+    updateLiveTag();
   };
 
   document.querySelectorAll('.pill-group').forEach((group) => {
