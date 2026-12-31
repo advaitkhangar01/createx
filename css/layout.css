@@ -799,7 +799,7 @@ main {
   color: var(--ivory);
 }
 
-/* Section 04: Sleek Top-Stepper + Uncropped Courtyard Diorama (#process) */
+/* Section 04: Vertical Milestone Rail + Overlapping Offset Stage (#process) */
 .flow-controls {
   display: inline-flex;
   align-items: center;
@@ -838,25 +838,26 @@ main {
   transform: translateY(-1px);
 }
 
-.flow-shell {
+.flow-editorial {
   display: grid;
-  gap: 16px;
+  grid-template-columns: minmax(230px, 0.36fr) minmax(0, 1fr);
+  gap: clamp(20px, 3vw, 40px);
+  align-items: start;
 }
 
-.flow-stepper {
+.flow-rail {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 10px;
-  padding-bottom: 12px;
+  padding-left: 18px;
 }
 
-.flow-beam {
+.flow-rail-track {
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 2px;
+  top: 18px;
+  bottom: 18px;
+  left: 3px;
+  width: 2px;
   border-radius: 99px;
   background: rgba(213, 177, 105, 0.14);
   overflow: hidden;
@@ -864,25 +865,25 @@ main {
 
 .flow-beam-fill {
   display: block;
-  height: 100%;
-  width: 25%;
-  background: linear-gradient(90deg, var(--gold), var(--gold-light));
-  box-shadow: 0 0 12px rgba(213, 177, 105, 0.55);
-  transition: width 0.45s var(--ease-expo);
+  width: 100%;
+  height: 25%;
+  background: linear-gradient(180deg, var(--gold-light), var(--gold));
+  box-shadow: 0 0 14px rgba(213, 177, 105, 0.55);
+  transition: height 0.45s var(--ease-expo);
 }
 
-.flow-shell[data-active-step="2"] .flow-beam-fill { width: 50%; }
-.flow-shell[data-active-step="3"] .flow-beam-fill { width: 75%; }
-.flow-shell[data-active-step="4"] .flow-beam-fill { width: 100%; }
+.flow-shell[data-active-step="2"] .flow-beam-fill { height: 50%; }
+.flow-shell[data-active-step="3"] .flow-beam-fill { height: 75%; }
+.flow-shell[data-active-step="4"] .flow-beam-fill { height: 100%; }
 
 .flow-tab {
   display: flex;
   align-items: center;
-  gap: 11px;
-  padding: 11px 14px;
-  border-radius: var(--radius-sm);
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
   border: 0;
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(255, 255, 255, 0.025);
   color: var(--muted);
   text-align: left;
   cursor: pointer;
@@ -890,18 +891,19 @@ main {
 }
 
 .flow-tab:hover {
-  background: rgba(255, 255, 255, 0.065);
+  background: rgba(255, 255, 255, 0.06);
   color: var(--ivory);
+  transform: translateX(3px);
 }
 
 .flow-tab.is-active {
-  background: linear-gradient(135deg, rgba(213, 177, 105, 0.18), rgba(255, 255, 255, 0.04));
+  background: linear-gradient(135deg, rgba(213, 177, 105, 0.18), rgba(12, 30, 51, 0.72));
   color: var(--ivory);
 }
 
 .flow-tab-num {
-  width: 30px;
-  height: 30px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
   flex-shrink: 0;
   display: inline-flex;
@@ -909,8 +911,8 @@ main {
   justify-content: center;
   font-family: var(--serif);
   font-style: italic;
-  font-size: 0.98rem;
-  background: rgba(4, 11, 19, 0.72);
+  font-size: 1.05rem;
+  background: rgba(4, 11, 19, 0.78);
   color: var(--gold-light);
   transition: background-color 0.25s ease, color 0.25s ease;
 }
@@ -920,40 +922,49 @@ main {
   color: var(--deep);
 }
 
-.flow-tab-title {
-  font-family: var(--serif);
-  font-size: clamp(1.1rem, 1.35vw, 1.3rem);
-  font-weight: 500;
-  line-height: 1.1;
+.flow-tab-meta {
+  display: grid;
+  gap: 2px;
 }
 
-.flow-showcase {
+.flow-tab-title {
+  font-family: var(--serif);
+  font-size: clamp(1.16rem, 1.4vw, 1.38rem);
+  font-weight: 500;
+  line-height: 1.1;
+  color: inherit;
+}
+
+.flow-tab-meta small {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.flow-stage-col {
+  position: relative;
   display: grid;
-  grid-template-columns: 1.5fr 1fr;
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  background: linear-gradient(135deg, #06101c 0%, #06101c 58%, #0a1b2e 100%);
-  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.44);
 }
 
 .flow-viewport {
   position: relative;
   aspect-ratio: 16 / 9;
+  border-radius: var(--radius-md);
   overflow: hidden;
   background: #06101c;
+  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.44);
 }
 
 .flow-coord {
   position: absolute;
-  bottom: 12px;
-  left: 14px;
+  top: 14px;
+  left: 16px;
   z-index: 6;
   font-size: 0.58rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   font-weight: 600;
-  color: rgba(246, 242, 234, 0.7);
-  padding: 4px 10px;
+  color: rgba(246, 242, 234, 0.75);
+  padding: 5px 11px;
   border-radius: var(--radius-pill);
   background: rgba(4, 11, 19, 0.65);
   pointer-events: none;
@@ -994,17 +1005,22 @@ main {
   pointer-events: none;
 }
 
-.flow-dossier {
-  padding: clamp(20px, 2.8vw, 32px);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  background: linear-gradient(155deg, rgba(12, 30, 51, 0.45), rgba(4, 11, 19, 0.6));
+/* Offset Floating Glass Dossier overlapping bottom edge cleanly */
+.flow-offset-dossier {
+  position: relative;
+  z-index: 7;
+  margin: -34px clamp(16px, 3vw, 40px) 0;
+  padding: clamp(18px, 2.4vw, 24px);
+  border-radius: var(--radius-md);
+  background: linear-gradient(145deg, rgba(12, 30, 51, 0.9), rgba(5, 13, 24, 0.94));
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.45);
 }
 
 .flow-dossier-pane {
   display: none;
-  gap: 12px;
+  gap: 10px;
 }
 
 .flow-dossier-pane.is-active {
@@ -1012,36 +1028,45 @@ main {
   animation: panelFade 0.38s var(--ease-expo) both;
 }
 
+.flow-dossier-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+
 .flow-dossier-kicker {
-  font-size: 0.64rem;
+  display: block;
+  font-size: 0.62rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   font-weight: 700;
   color: var(--gold-light);
+  margin-bottom: 3px;
 }
 
 .flow-dossier-pane h3 {
-  font-size: clamp(1.5rem, 2.1vw, 2rem);
+  font-size: clamp(1.38rem, 1.9vw, 1.75rem);
   color: var(--ivory);
 }
 
 .flow-dossier-quote {
   font-family: var(--serif);
   font-style: italic;
-  font-size: 1.12rem;
-  line-height: 1.42;
-  color: rgba(246, 242, 234, 0.88);
+  font-size: 1.06rem;
+  line-height: 1.4;
+  color: rgba(246, 242, 234, 0.86);
 }
 
 .flow-chips {
   display: flex;
   flex-wrap: wrap;
   gap: 7px;
-  margin-top: 2px;
 }
 
 .flow-chips span {
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   font-weight: 600;
   padding: 5px 12px;
   border-radius: var(--radius-pill);
@@ -1050,20 +1075,19 @@ main {
 }
 
 .flow-effort-pill {
-  margin-top: 6px;
-  width: fit-content;
-  padding: 7px 14px;
+  padding: 6px 13px;
   border-radius: var(--radius-pill);
   background: rgba(213, 177, 105, 0.14);
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   color: var(--muted);
+  white-space: nowrap;
 }
 
 .flow-effort-pill strong {
   color: var(--gold-light);
 }
 
-/* Section 05: Studio Desk & 15-Second Concierge (#contact) */
+/* Section 05: Unified Concierge Monolith + Full-Width Direct-Dial Bar (#contact) */
 .studio-hours-pill {
   display: inline-flex;
   align-items: center;
@@ -1084,32 +1108,36 @@ main {
   flex-shrink: 0;
 }
 
-.concierge-grid {
+.concierge-monolith {
   display: grid;
-  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-  gap: clamp(20px, 3vw, 36px);
-  align-items: stretch;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  border-radius: 20px;
+  overflow: hidden;
+  background: linear-gradient(145deg, rgba(12, 30, 51, 0.82), rgba(5, 13, 24, 0.96));
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.42);
 }
 
-.studio-panel {
+.monolith-studio {
+  padding: clamp(18px, 2.4vw, 26px);
   display: flex;
   flex-direction: column;
   gap: 14px;
+  background: linear-gradient(180deg, rgba(6, 16, 28, 0.55), rgba(4, 11, 19, 0.8));
 }
 
 .studio-visit-row {
   display: grid;
-  grid-template-columns: 64px 1fr auto;
+  grid-template-columns: 60px 1fr auto;
   align-items: center;
-  gap: 14px;
-  padding: 12px 14px;
-  border-radius: var(--radius-md);
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.02));
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.045);
 }
 
 .studio-visit-thumb {
-  width: 64px;
-  height: 44px;
+  width: 60px;
+  height: 42px;
   border-radius: 8px;
   object-fit: cover;
 }
@@ -1117,7 +1145,7 @@ main {
 .studio-visit-copy strong {
   display: block;
   font-family: var(--serif);
-  font-size: 1.18rem;
+  font-size: 1.16rem;
   font-weight: 500;
   color: var(--ivory);
   line-height: 1.12;
@@ -1125,16 +1153,18 @@ main {
 
 .studio-visit-copy span {
   display: block;
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   color: var(--muted);
   margin-top: 2px;
 }
 
 .studio-map-frame {
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-sm);
   overflow: hidden;
   background: var(--navy);
-  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.34);
+  display: flex;
+  flex-direction: column;
+  flex: 1;
 }
 
 .studio-map-bar {
@@ -1142,7 +1172,7 @@ main {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 9px 15px;
+  padding: 9px 14px;
   background: rgba(255, 255, 255, 0.04);
   font-size: 0.62rem;
   letter-spacing: 0.14em;
@@ -1164,31 +1194,43 @@ main {
   background: #4fd1b5;
 }
 
-.studio-map-frame iframe {
+.studio-map-tall iframe {
   display: block;
   width: 100%;
-  height: clamp(160px, 21svh, 215px);
+  flex: 1;
+  min-height: 240px;
   border: 0;
   color-scheme: light;
 }
 
-.desk-grid {
+/* Streamlined Right Form Pane inside Monolith */
+form#brief.monolith-form {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  gap: 13px 16px;
+  padding: clamp(20px, 2.6vw, 30px);
+  background: transparent;
+}
+
+.desk-strip {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
 }
 
 .desk-card {
-  padding: 12px 14px;
-  border-radius: var(--radius-sm);
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015));
+  padding: 13px 16px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.015));
   display: grid;
   gap: 5px;
-  transition: background 0.25s ease;
+  transition: background 0.25s ease, transform 0.25s var(--ease-expo);
 }
 
 .desk-card:hover {
-  background: linear-gradient(145deg, rgba(213, 177, 105, 0.11), rgba(255, 255, 255, 0.025));
+  transform: translateY(-2px);
+  background: linear-gradient(145deg, rgba(213, 177, 105, 0.12), rgba(255, 255, 255, 0.025));
 }
 
 .desk-card-top {
@@ -1243,15 +1285,6 @@ main {
 }
 
 /* Streamlined Recessed-Glass Brief Form (Zero Lines) */
-form#brief.concierge-form {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 13px 16px;
-  padding: clamp(20px, 2.5vw, 28px);
-  border-radius: var(--radius-md);
-  background: linear-gradient(155deg, rgba(12, 30, 51, 0.78), rgba(5, 13, 24, 0.94));
-  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.36);
-}
 
 .form-head {
   display: flex;
@@ -1414,7 +1447,8 @@ textarea {
 .site-footer {
   position: relative;
   overflow: hidden;
-  padding: clamp(36px, 4.5vw, 56px) 0 54px;
+  margin-top: var(--section-gap);
+  padding: clamp(44px, 5.5vw, 68px) 0 58px;
   background: linear-gradient(180deg, #040b13 0%, #02060b 100%);
 }
 
@@ -1666,7 +1700,8 @@ textarea {
 @media (max-height: 820px) and (min-width: 961px) {
   :root {
     --header-h: 58px;
-    --section-pad: clamp(22px, 3svh, 34px);
+    --section-pad: clamp(40px, 5.5svh, 58px);
+    --section-gap: 20px;
   }
   .hero {
     min-height: calc(100svh - var(--header-h) - 94px);
@@ -1682,7 +1717,7 @@ textarea {
     padding: 13px 16px;
   }
   .section-head {
-    margin-bottom: 16px;
+    margin-bottom: 18px;
   }
   .bento-lead,
   .bento-tall {
@@ -1703,22 +1738,23 @@ textarea {
     padding: 12px 15px 14px;
   }
   .flow-tab {
-    padding: 9px 12px;
+    padding: 10px 12px;
   }
-  .flow-dossier {
-    padding: 18px 22px;
+  .flow-offset-dossier {
+    margin: -24px 20px 0;
+    padding: 15px 20px;
   }
-  .studio-map-frame iframe {
-    height: 150px;
+  .studio-map-tall iframe {
+    min-height: 190px;
   }
   .studio-visit-row {
-    padding: 10px 12px;
+    padding: 9px 12px;
   }
   .desk-card {
-    padding: 10px 12px;
+    padding: 10px 13px;
   }
-  form#brief.concierge-form {
-    padding: 16px 20px;
+  form#brief.monolith-form {
+    padding: 18px 22px;
     gap: 10px 12px;
   }
   textarea {
@@ -1733,11 +1769,30 @@ textarea {
   .hero-grid {
     padding: 36px 0 32px;
   }
-  .diorama-cap-grid {
+  .diorama-cap-grid,
+  .desk-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .flow-showcase {
+  .flow-editorial,
+  .concierge-monolith {
     grid-template-columns: 1fr;
+  }
+  .flow-rail {
+    display: flex;
+    overflow-x: auto;
+    gap: 8px;
+    padding-left: 0;
+    padding-bottom: 6px;
+  }
+  .flow-rail-track {
+    display: none;
+  }
+  .flow-tab {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+  .flow-offset-dossier {
+    margin: -22px 14px 0;
   }
 }
 
@@ -1774,8 +1829,7 @@ textarea {
   }
 
   .hero-grid,
-  .worlds-layout,
-  .concierge-grid {
+  .worlds-layout {
     grid-template-columns: 1fr;
   }
 
@@ -1839,15 +1893,10 @@ textarea {
     overflow: hidden;
   }
 
-  .flow-stepper {
-    display: flex;
-    overflow-x: auto;
-    gap: 8px;
-    padding-bottom: 10px;
-  }
-  .flow-tab {
-    flex: 0 0 auto;
-    white-space: nowrap;
+  .flow-offset-dossier {
+    margin: -18px 10px 0;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
   }
 
   .footer-main {
@@ -1859,7 +1908,8 @@ textarea {
 @media (max-width: 640px) {
   :root {
     --header-h: 60px;
-    --section-pad: 34px;
+    --section-pad: 48px;
+    --section-gap: 16px;
   }
   .hero-grid {
     padding: 24px 0;
@@ -1869,9 +1919,12 @@ textarea {
     display: none;
   }
   .icon-ribbon-grid,
-  .desk-grid,
-  form#brief.concierge-form {
+  .desk-strip,
+  form#brief.monolith-form {
     grid-template-columns: 1fr;
+  }
+  .flow-offset-dossier {
+    margin: 12px 0 0;
   }
   .studio-visit-row {
     grid-template-columns: 52px 1fr;
@@ -1912,8 +1965,8 @@ textarea {
     flex: 0 0 90%;
     min-height: 320px;
   }
-  .studio-map-frame iframe {
-    height: 190px;
+  .studio-map-tall iframe {
+    min-height: 190px;
   }
   .footer-main {
     grid-template-columns: 1fr;

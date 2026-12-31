@@ -16,11 +16,12 @@
   --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   --sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
-  /* Kinetic Curves & Viewport-Matched Proportions */
+  /* Kinetic Curves & Generous Breathing Proportions */
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --header-h: clamp(56px, 7svh, 68px);
   --container: min(1280px, 90vw);
-  --section-pad: clamp(28px, 4.4svh, 64px);
+  --section-pad: clamp(58px, 7.5svh, 108px);
+  --section-gap: clamp(18px, 2.8svh, 40px);
   --gutter: clamp(14px, 1.8vw, 24px);
   --radius-md: 16px;
   --radius-sm: 10px;
@@ -153,6 +154,11 @@ img {
   position: relative;
   padding: var(--section-pad) 0;
   scroll-margin-top: var(--header-h);
+}
+
+.section + .section,
+.icon-ribbon + .section {
+  margin-top: var(--section-gap);
 }
 
 /* Seamless Multi-Stop Gradient Bands (Zero Section Lines) */
