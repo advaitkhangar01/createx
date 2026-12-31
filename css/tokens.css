@@ -16,11 +16,11 @@
   --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   --sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
-  /* Kinetic Curves & Comfortable Proportions */
+  /* Kinetic Curves & Viewport-Matched Proportions */
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --header-h: 66px;
+  --header-h: clamp(56px, 7svh, 68px);
   --container: min(1280px, 90vw);
-  --section-pad: clamp(42px, 4.5vw, 68px);
+  --section-pad: clamp(28px, 4.4svh, 64px);
   --gutter: clamp(14px, 1.8vw, 24px);
   --radius-md: 16px;
   --radius-sm: 10px;
